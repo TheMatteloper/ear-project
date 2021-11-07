@@ -1,0 +1,22 @@
+package model;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+
+public class ConferenceRoomTest {
+
+    @Test
+    public void addBuilding(){
+        final ConferenceRoom conferenceRoom = new ConferenceRoom();
+        conferenceRoom.setName("ca");
+        conferenceRoom.setId(10);
+        final Building building = new Building();
+        building.setName("b");
+        building.setId(15);
+        conferenceRoom.setBuilding(building);
+        assertEquals(building, conferenceRoom.getBuilding());
+
+    }
+}

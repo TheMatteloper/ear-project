@@ -8,11 +8,13 @@
         <outputRelativeToContentRoot value="true" />
         <module name="baronluc-Semestral_Project_Code_2" />
         <module name="Semetralaka" />
+        <module name="SemestralProject" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="SemestralProject" options="-parameters" />
       <module name="Semetralaka" options="-parameters" />
       <module name="baronluc-Semestral_Project_Code_2" options="-parameters" />
     </option>
