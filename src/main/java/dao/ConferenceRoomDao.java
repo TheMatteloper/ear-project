@@ -1,0 +1,23 @@
+package dao;
+
+import model.Building;
+import model.ConferenceRoom;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Objects;
+
+@Repository
+public class ConferenceRoomDao extends BaseDao<ConferenceRoom> {
+
+    public ConferenceRoomDao(){
+        super(ConferenceRoom.class);
+    }
+
+    public List<ConferenceRoom> findByBuilding(Building building) {
+        Objects.requireNonNull(building);
+        return em.createNamedQuery("ConferenceRoom.findByCategory", ConferenceRoom.class).setParameter("category", building)
+                .getResultList();
+
+    }
+}
