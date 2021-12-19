@@ -6,8 +6,8 @@ import java.util.*;
 
 @Entity
 public class Reservation extends AbstractEntity {
-
-    @OneToOne(mappedBy = "cart", optional = false)
+    //mappedBy = "cart", optional = false
+    @OneToOne()
     private Person owner;
 
     private Date dateOfReservationsCreation;

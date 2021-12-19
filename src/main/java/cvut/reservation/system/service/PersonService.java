@@ -6,9 +6,12 @@ import java.util.Objects;
 
 import cvut.reservation.system.model.Reservation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import cvut.reservation.system.util.Constants;
 
+@Component
 public class PersonService {
 
     private final PersonDao dao;

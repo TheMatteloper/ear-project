@@ -7,9 +7,12 @@ import java.util.Date;
 @Entity
 public class TimeSlot extends AbstractEntity {
 
+
+
     private Date dateFrom;
     private Date dateTo;
     private Integer price;
+
 
 
 }

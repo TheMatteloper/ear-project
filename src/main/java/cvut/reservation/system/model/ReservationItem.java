@@ -17,7 +17,8 @@ public class ReservationItem extends AbstractEntity {
     @ManyToOne
     private ConferenceRoom conferenceRoom;
 
-    @OneToMany(mappedBy = "reservationItem")
+    //mappedBy = "ReservationItem"
+    @OneToMany()
     private List<TimeSlot> timeSlots;
 
 
