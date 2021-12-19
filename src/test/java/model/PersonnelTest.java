@@ -1,6 +1,8 @@
 package model;
 
-import enums.Position;
+import cvut.reservation.system.enums.Position;
+import cvut.reservation.system.model.ConferenceRoom;
+import cvut.reservation.system.model.Personnel;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
