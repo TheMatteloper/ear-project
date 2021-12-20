@@ -2,7 +2,7 @@ package cvut.reservation.system.service;
 
 import cvut.reservation.system.enums.Position;
 import cvut.reservation.system.model.ConferenceRoom;
-import cvut.reservation.system.model.Personnel;
+import cvut.reservation.system.model.RoomManager;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 @SpringBootTest
 @Transactional
 @TestPropertySource(locations = "classpath:application-test.properties")
-public class PersonnelServiceTest {
+public class RoomManagerServiceTest {
 
     @PersistenceContext
     private EntityManager em;
@@ -35,12 +35,12 @@ public class PersonnelServiceTest {
         conferenceRoom.setId(10);
         em.persist(conferenceRoom);
 
-        final Personnel personnel = new Personnel();
-        personnel.setId(2);
-        personnel.setPosition(Position.ROOM_MANAGER);
-        sut.addConferenceRoomToPersonnel(conferenceRoom,personnel);
+        final RoomManager roomManager = new RoomManager();
+        roomManager.setId(2);
+        roomManager.setPosition(Position.ROOM_MANAGER);
+        sut.addConferenceRoomToPersonnel(conferenceRoom, roomManager);
 
-        final Personnel result = em.find(Personnel.class,personnel.getId());
+        final RoomManager result = em.find(RoomManager.class, roomManager.getId());
         assertFalse( result.getConferenceRoom().isEmpty());
 
     }

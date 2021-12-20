@@ -1,16 +1,16 @@
 package cvut.reservation.system.model;
 
 import cvut.reservation.system.enums.Position;
+import cvut.reservation.system.enums.Salutation;
 
 import javax.persistence.*;
 import java.util.Date;
 
-@Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @NamedQueries({
         @NamedQuery(name = "Person.findByUsername", query = "SELECT p FROM Person p WHERE p.username = :username")
 })
-public class Person {
+public abstract class Person{
 
     @Id
     @GeneratedValue
@@ -24,15 +24,9 @@ public class Person {
 
     private String email;
     private Integer telephoneNumber;
-    private Date birtDate;
-    private String gender;
+    private Salutation salutation;
     private String address;
 
-    @Enumerated(EnumType.STRING)
-    private Position position;
-
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
-    private Reservation reservation;
 
     @Basic(optional = false)
     private String password; //budeme jeste hashovat a solit
@@ -92,22 +86,6 @@ public class Person {
         this.telephoneNumber = telephoneNumber;
     }
 
-    public Date getBirtDate() {
-        return birtDate;
-    }
-
-    public void setBirtDate(Date birtDate) {
-        this.birtDate = birtDate;
-    }
-
-    public String getGender() {
-        return gender;
-    }
-
-    public void setGender(String gender) {
-        this.gender = gender;
-    }
-
     public String getAddress() {
         return address;
     }
@@ -128,19 +106,5 @@ public class Person {
         this.password = null;
     }
 
-    public Reservation getReservation() {
-        return reservation;
-    }
 
-    public void setReservation(Reservation reservation) {
-        this.reservation = reservation;
-    }
-
-    public Position getPosition() {
-        return position;
-    }
-
-    public void setPosition(Position position) {
-        this.position = position;
-    }
 }

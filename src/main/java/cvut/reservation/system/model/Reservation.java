@@ -7,11 +7,11 @@ import java.util.*;
 @Entity
 public class Reservation extends AbstractEntity {
     //mappedBy = "cart", optional = false
-    @OneToOne()
-    private Person owner;
+    @ManyToOne()
+    private Customer owner;
 
     private Date dateOfReservationsCreation;
-    private Integer totalCost;
+
     @OneToMany
     @JoinColumn(nullable = false, name = "reservation_id")
     private List<ReservationItem> reservationItems;
@@ -55,9 +55,6 @@ public class Reservation extends AbstractEntity {
         return dateOfReservationsCreation;
     }
 
-    public Integer getTotalCost() {
-        return totalCost;
-    }
 
     public List<ReservationItem> getReservationItems() {
         return reservationItems;
@@ -65,10 +62,6 @@ public class Reservation extends AbstractEntity {
 
     public void setDateOfReservationsCreation(Date dateOfReservationsCreation) {
         this.dateOfReservationsCreation = dateOfReservationsCreation;
-    }
-
-    public void setTotalCost(Integer totalCost) {
-        this.totalCost = totalCost;
     }
 
     public void setReservationItems(List<ReservationItem> reservationItems) {
@@ -79,9 +72,7 @@ public class Reservation extends AbstractEntity {
         return owner;
     }
 
-    public void setOwner(Person owner) {
-        this.owner = owner;
-    }
+
 }
 
 

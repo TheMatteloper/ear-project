@@ -7,30 +7,12 @@ import javax.persistence.ManyToMany;
 import java.util.*;
 
 @Entity
-public class Personnel extends Person {
+public class RoomManager extends Person {
 
-    private Date dateOfStart;
-    private Integer wagePerHour;
     private Position position;
 
     @ManyToMany
     private List<ConferenceRoom> conferenceRooms;
-
-    public Date getDateOfStart() {
-        return dateOfStart;
-    }
-
-    public void setDateOfStart(Date dateOfStart) {
-        this.dateOfStart = dateOfStart;
-    }
-
-    public Integer getWagePerHour() {
-        return wagePerHour;
-    }
-
-    public void setWagePerHour(Integer wagePerHour) {
-        this.wagePerHour = wagePerHour;
-    }
 
     public Position getPosition() {
         return position;

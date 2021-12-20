@@ -7,7 +7,7 @@ import java.util.Date;
 @Entity
 public class TimeSlot extends AbstractEntity {
 
-
+    //vytvoří se předem třeba na rok
 
     private Date dateFrom;
     private Date dateTo;
