@@ -2,6 +2,7 @@ package cvut.reservation.system.service;
 
 
 import cvut.reservation.system.enums.Position;
+import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.model.Person;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -49,13 +50,13 @@ public class SystemInitializer {
         if (userService.exists(ADMIN_USERNAME)) {
             return;
         }
-        final Person admin = new Person();
+        final Person admin = new Customer();
         admin.setUsername(ADMIN_USERNAME);
         admin.setFirstName("System");
         admin.setLastName("Administrator");
         admin.setPassword("adm1n");
-        admin.setPosition(Position.ADMIN);
+        //admin.setPosition(Position.ADMIN);
         LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
-        userService.persist(admin);
+        //userService.persist(admin);
     }
 }

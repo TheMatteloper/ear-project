@@ -3,6 +3,7 @@ package cvut.reservation.system.model;
 
 import cvut.reservation.system.enums.*;
 import javax.persistence.*;
+import java.util.List;
 
 @Entity
 @NamedQueries({
@@ -10,13 +11,33 @@ import javax.persistence.*;
 })
 public class ConferenceRoom extends AbstractEntity{
 
+    @Basic(optional = false)
+    @Column(nullable = false)
     private String name;
+
+    @Basic(optional = false)
+    @Column(nullable = false)
     private String designation;
+
+    @Basic(optional = false)
+    @Column(nullable = false)
     private Integer numberOfSeats;
+
+    @Basic(optional = false)
+    @Column(nullable = false)
     private Integer costPerHour;
+
+    @Basic(optional = false)
+    @Column(nullable = false)
     private String size;
+
+    @Basic(optional = false)
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private State state;
-    private SpecialEquipment specialEquipment;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    private List<SpecialEquipment> specialEquipments;
 
     @ManyToOne(optional = false)
     @JoinColumn(nullable = false)
@@ -47,9 +68,6 @@ public class ConferenceRoom extends AbstractEntity{
         return state;
     }
 
-    public SpecialEquipment getSpecialEquipment() {
-        return specialEquipment;
-    }
 
     public Building getBuilding() {
         return building;
@@ -77,10 +95,6 @@ public class ConferenceRoom extends AbstractEntity{
 
     public void setState(State state) {
         this.state = state;
-    }
-
-    public void setSpecialEquipment(SpecialEquipment specialEquipment) {
-        this.specialEquipment = specialEquipment;
     }
 
     public void setBuilding(Building building) {

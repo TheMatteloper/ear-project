@@ -1,8 +1,6 @@
 package cvut.reservation.system.model;
 
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
+import javax.persistence.*;
 
 @Entity
 public class Building extends AbstractEntity {

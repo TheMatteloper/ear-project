@@ -6,25 +6,45 @@ import cvut.reservation.system.enums.Salutation;
 import javax.persistence.*;
 import java.util.Date;
 
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+/*
 @NamedQueries({
         @NamedQuery(name = "Person.findByUsername", query = "SELECT p FROM Person p WHERE p.username = :username")
 })
+ */
+
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public abstract class Person{
 
     @Id
     @GeneratedValue
     private Integer id;
 
+    @Basic(optional = false)
+    @Column(nullable = false)
     private String firstName;
+
+    @Basic(optional = false)
+    @Column(nullable = false)
     private String lastName;
 
+    @Basic(optional = false)
     @Column(nullable = false, unique = true)
     private String username;
 
+    @Basic(optional = false)
+    @Column(nullable = false)
     private String email;
+
+    @Basic(optional = false)
+    @Column(nullable = false)
     private Integer telephoneNumber;
+
+    @Enumerated(EnumType.STRING)
     private Salutation salutation;
+
+    @Basic(optional = false)
+    @Column(nullable = false)
     private String address;
 
 

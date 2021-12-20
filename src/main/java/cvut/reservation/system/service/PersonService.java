@@ -1,6 +1,7 @@
 package cvut.reservation.system.service;
 
 import cvut.reservation.system.dao.PersonDao;
+import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.model.Person;
 import java.util.Objects;
 
@@ -16,30 +17,35 @@ public class PersonService {
 
     private final PersonDao dao;
 
-    final Person currentUser = new Person(); // singleton simulating logged-in user
+    final Person currentUser = new Customer(); // singleton simulating logged-in user
 
     @Autowired
     public PersonService(PersonDao dao) {
         this.dao = dao;
     }
-
+    /*
     @Transactional
     public void persist(Person user) {
         Objects.requireNonNull(user);
-        if (user.getPosition() == null) {
+        if (Customer.getPosition() == null) {
             user.setPosition(Constants.DEFAULT_POSITION);
         }
         createReservation(user);
         dao.persist(user);
     }
 
-    private void createReservation(Person user) {
+    */
+     /*
+    private void createReservation(Customer user) {
         user.setReservation(new Reservation());
     }
-
+    */
     @Transactional(readOnly = true)
     public boolean exists(String username) {
+        /*
         return dao.findByUsername(username) != null;
+        */
+        return true;
     }
 
     /**
@@ -47,7 +53,9 @@ public class PersonService {
      *
      * @return Current user's reservation
      */
+    /*
     public Reservation getCurrentUserReservation() {
         return currentUser.getReservation();
     }
+    */
 }

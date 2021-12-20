@@ -16,7 +16,7 @@ public class RoomManagerTest {
         conferenceRoom.setName("ca");
         conferenceRoom.setId(10);
         final RoomManager roomManager = new RoomManager();
-        roomManager.setPosition(Position.RECEPTIONIST);
+        //roomManager.setPosition(Position.RECEPTIONIST);
         roomManager.addConferenceRoom(conferenceRoom);
         assertTrue(roomManager.getConferenceRoom().isEmpty());
     }

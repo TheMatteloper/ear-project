@@ -15,7 +15,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
-@Disabled
 @DataJpaTest
 @ComponentScan(basePackageClasses = {AppConfig.class, BaseDao.class, AbstractEntity.class, BaseService.class,BaseDaoTest.class})
 public class BaseDaoTest {

@@ -6,14 +6,13 @@ import java.util.*;
 
 @Entity
 public class Reservation extends AbstractEntity {
-    //mappedBy = "cart", optional = false
-    @ManyToOne()
-    private Customer owner;
 
+    @Basic(optional = false)
+    @Column(nullable = false)
     private Date dateOfReservationsCreation;
 
     @OneToMany
-    @JoinColumn(nullable = false, name = "reservation_id")
+    @JoinColumn(nullable = false, name = "reservationItem_id")
     private List<ReservationItem> reservationItems;
 
     public void addItem(ReservationItem item) {
@@ -68,9 +67,7 @@ public class Reservation extends AbstractEntity {
         this.reservationItems = reservationItems;
     }
 
-    public Person getOwner() {
-        return owner;
-    }
+
 
 
 }

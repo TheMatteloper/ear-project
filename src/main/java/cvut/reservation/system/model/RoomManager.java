@@ -3,24 +3,16 @@ package cvut.reservation.system.model;
 import cvut.reservation.system.enums.Position;
 
 import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
 import javax.persistence.ManyToMany;
 import java.util.*;
 
 @Entity
 public class RoomManager extends Person {
 
-    private Position position;
-
     @ManyToMany
+    @JoinColumn(nullable = false)
     private List<ConferenceRoom> conferenceRooms;
-
-    public Position getPosition() {
-        return position;
-    }
-
-    public void setPosition(Position position) {
-        this.position = position;
-    }
 
     public List<ConferenceRoom> getConferenceRoom() {
         return conferenceRooms;
@@ -35,10 +27,7 @@ public class RoomManager extends Person {
         if(conferenceRooms == null){
             conferenceRooms = new ArrayList<>();
         }
-        if(position != Position.ROOM_MANAGER){
-            //can not manage rooms
-            return;
-        }
+
         if(conferenceRooms.size() > 4){
             //too many rooms
             return;
@@ -59,10 +48,7 @@ public class RoomManager extends Person {
             //can not delete
             return;
         }
-        if(position != Position.ROOM_MANAGER){
-            //can not manage rooms
-            return;
-        }
+
 
         final Optional<ConferenceRoom> existing = conferenceRooms.stream().filter(it -> it.getId()
                 .equals(conferenceRoom.getId())).findAny();

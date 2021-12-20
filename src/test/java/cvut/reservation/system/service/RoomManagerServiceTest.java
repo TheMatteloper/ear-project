@@ -16,7 +16,7 @@ import javax.transaction.Transactional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-@Disabled
+
 @SpringBootTest
 @Transactional
 @TestPropertySource(locations = "classpath:application-test.properties")
@@ -37,7 +37,7 @@ public class RoomManagerServiceTest {
 
         final RoomManager roomManager = new RoomManager();
         roomManager.setId(2);
-        roomManager.setPosition(Position.ROOM_MANAGER);
+        //roomManager.setPosition(Position.ROOM_MANAGER);
         sut.addConferenceRoomToPersonnel(conferenceRoom, roomManager);
 
         final RoomManager result = em.find(RoomManager.class, roomManager.getId());
