@@ -7,7 +7,8 @@ import java.util.List;
 
 @Entity
 @NamedQueries({
-        @NamedQuery(name = "ConferenceRoom.findByCategory", query = "SELECT c from ConferenceRoom c WHERE :category = c.building")
+        @NamedQuery(name = "ConferenceRoom.findByCategory", query = "SELECT c from ConferenceRoom c WHERE :category = c.building"),
+        @NamedQuery(name = "ConferenceRoom.getAll", query = "SELECT c from ConferenceRoom c")
 })
 public class ConferenceRoom extends AbstractEntity{
 
@@ -35,6 +36,11 @@ public class ConferenceRoom extends AbstractEntity{
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private State state;
+
+
+    @Basic(optional = false)
+    @Column(nullable = false)
+    private Boolean prioritization;
 
     @ElementCollection(fetch = FetchType.EAGER)
     private List<SpecialEquipment> specialEquipments;
@@ -67,7 +73,6 @@ public class ConferenceRoom extends AbstractEntity{
     public State getState() {
         return state;
     }
-
 
     public Building getBuilding() {
         return building;

@@ -20,4 +20,8 @@ public class ConferenceRoomDao extends BaseDao<ConferenceRoom> {
                 .getResultList();
 
     }
+
+    public List<ConferenceRoom> getAll(){
+        return em.createNamedQuery("ConferenceRoom.getAll", ConferenceRoom.class).getResultList();
+    }
 }

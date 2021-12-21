@@ -16,12 +16,9 @@ public class BuildingService {
 
     private final BuildingDao buildingDao;
 
-    private final ConferenceRoomDao conferenceRoomDao;
-
     @Autowired
-    public BuildingService(BuildingDao buildingDao, ConferenceRoomDao conferenceRoomDao){
+    public BuildingService(BuildingDao buildingDao){
         this.buildingDao = buildingDao;
-        this.conferenceRoomDao = conferenceRoomDao;
     }
 
     @Transactional
@@ -30,15 +27,4 @@ public class BuildingService {
         buildingDao.persist(building);
     }
 
-    @Transactional
-    public void deleteBuilding(Building building){
-        Objects.requireNonNull(building);
-        final List<ConferenceRoom> list = conferenceRoomDao.findByBuilding(building);
-        //možná jenom změnit stav
-        for(ConferenceRoom c: list){
-            conferenceRoomDao.remove(c);
-            //c.delete();
-        }
-        buildingDao.remove(building);
-    }
 }

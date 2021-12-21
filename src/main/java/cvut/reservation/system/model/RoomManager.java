@@ -32,6 +32,7 @@ public class RoomManager extends Person {
             //too many rooms
             return;
         }
+
         final Optional<ConferenceRoom> existing = conferenceRooms.stream().filter(it -> it.getId()
                 .equals(conferenceRoom.getId())).findAny();
         if(existing.isPresent()){
@@ -48,7 +49,6 @@ public class RoomManager extends Person {
             //can not delete
             return;
         }
-
 
         final Optional<ConferenceRoom> existing = conferenceRooms.stream().filter(it -> it.getId()
                 .equals(conferenceRoom.getId())).findAny();
