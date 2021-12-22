@@ -27,4 +27,9 @@ public class BuildingService {
         buildingDao.persist(building);
     }
 
+    @Transactional
+    public Building getById(Integer id){
+        return buildingDao.find(id);
+    }
+
 }

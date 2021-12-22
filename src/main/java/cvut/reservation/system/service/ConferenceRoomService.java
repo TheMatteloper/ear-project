@@ -24,19 +24,11 @@ public class ConferenceRoomService {
         this.buildingDao = buildingDao;
     }
 
+    //to do
     @Transactional
-    public void createConferenceRoom(ConferenceRoom conferenceRoom, Building building){
+    public void createConferenceRoom(ConferenceRoom conferenceRoom){
         Objects.requireNonNull(conferenceRoom);
-        Objects.requireNonNull(building);
-
-        conferenceRoom.setBuilding(building);
-
-        if(!buildingDao.exists(building.getId())){
-            buildingDao.persist(building);
-            conferenceRoomDao.persist(conferenceRoom);
-        }else {
-            conferenceRoomDao.persist(conferenceRoom);
-        }
+        conferenceRoomDao.persist(conferenceRoom);
     }
 
     @Transactional
