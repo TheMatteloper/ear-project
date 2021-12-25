@@ -2,9 +2,7 @@ package cvut.reservation.system.model;
 
 import cvut.reservation.system.enums.Position;
 
-import javax.persistence.Entity;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToMany;
+import javax.persistence.*;
 import java.util.*;
 
 @Entity

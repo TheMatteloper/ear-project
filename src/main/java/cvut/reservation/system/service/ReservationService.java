@@ -34,7 +34,6 @@ public class ReservationService {
 
         reservation.addItem(itemToAdd);
         dao.update(reservation);
-
     }
 
     @Transactional
@@ -45,7 +44,4 @@ public class ReservationService {
         reservation.removeItem(toRemove);
         dao.update(reservation);
     }
-
-    //napsat cvut.reservation.system.service na zmenu stavu mistnosti na bud volna nebo obsazena
-    //doresit - jak to bude s casem ...
 }
