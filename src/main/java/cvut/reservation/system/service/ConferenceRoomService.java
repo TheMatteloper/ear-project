@@ -28,12 +28,20 @@ public class ConferenceRoomService {
     @Transactional
     public void createConferenceRoom(ConferenceRoom conferenceRoom){
         Objects.requireNonNull(conferenceRoom);
+        Building building = buildingDao.findBuilding(conferenceRoom.getBuilding());
+        Objects.requireNonNull(building);
+        conferenceRoom.setBuilding(building);
         conferenceRoomDao.persist(conferenceRoom);
     }
 
     @Transactional
-    public List<ConferenceRoom> getAllConferenceRooms(){
-        return conferenceRoomDao.getAll();
+        public List<ConferenceRoom> getAllConferenceRooms(){
+            return conferenceRoomDao.getAll();
+    }
+
+    @Transactional
+    public List<ConferenceRoom> getPrioritized(){
+        return conferenceRoomDao.getPrioritized();
     }
 
     @Transactional
@@ -45,6 +53,17 @@ public class ConferenceRoomService {
     @Transactional
     public void setOpen(ConferenceRoom conferenceRoom){
         conferenceRoom.setState(State.OPEN);
+        conferenceRoomDao.update(conferenceRoom);
+    }
+
+    @Transactional
+    public ConferenceRoom findById(Integer id){
+        return conferenceRoomDao.find(id);
+    }
+
+    @Transactional
+    public void setPrioritization(ConferenceRoom conferenceRoom,boolean var){
+        conferenceRoom.setPrioritization(var);
         conferenceRoomDao.update(conferenceRoom);
     }
 }

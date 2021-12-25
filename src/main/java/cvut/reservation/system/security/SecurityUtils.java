@@ -16,7 +16,8 @@ public class SecurityUtils {
         final SecurityContext context = SecurityContextHolder.getContext();
         assert context != null;
         final UserDetails userDetails = (UserDetails) context.getAuthentication().getDetails();
-        return userDetails.getUser; //je potreba mit namedQuery (asi]
+        //return userDetails.getUser; //je potreba mit namedQuery (asi]
+        return null;
     }
 
     /**

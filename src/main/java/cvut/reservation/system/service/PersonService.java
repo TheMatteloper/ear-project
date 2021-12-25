@@ -46,7 +46,7 @@ public class PersonService {
 
     @Transactional(readOnly = true)
     public boolean exists(String username) {
-        return dao.findByUsername(username) != null;
+        //return dao.findByUsername(username) != null;
         return true;
     }
 

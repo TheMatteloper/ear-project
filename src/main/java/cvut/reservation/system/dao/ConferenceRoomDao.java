@@ -16,12 +16,17 @@ public class ConferenceRoomDao extends BaseDao<ConferenceRoom> {
 
     public List<ConferenceRoom> findByBuilding(Building building) {
         Objects.requireNonNull(building);
-        return em.createNamedQuery("ConferenceRoom.findByCategory", ConferenceRoom.class).setParameter("category", building)
+        return em.createNamedQuery("ConferenceRoom.findByBuilding", ConferenceRoom.class).setParameter("category", building)
                 .getResultList();
 
     }
 
     public List<ConferenceRoom> getAll(){
         return em.createNamedQuery("ConferenceRoom.getAll", ConferenceRoom.class).getResultList();
+    }
+
+    public List<ConferenceRoom> getPrioritized(){
+        return em.createNamedQuery("ConferenceRoom.getPrioritized", ConferenceRoom.class)
+                .getResultList();
     }
 }

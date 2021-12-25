@@ -7,8 +7,11 @@ import java.util.List;
 
 @Entity
 @NamedQueries({
-        @NamedQuery(name = "ConferenceRoom.findByCategory", query = "SELECT c from ConferenceRoom c WHERE :category = c.building"),
-        @NamedQuery(name = "ConferenceRoom.getAll", query = "SELECT c from ConferenceRoom c")
+        @NamedQuery(name = "ConferenceRoom.findByBuilding", query = "SELECT c from ConferenceRoom c " +
+                "WHERE :category = c.building and c.state = cvut.reservation.system.enums.State.OPEN"),
+        @NamedQuery(name = "ConferenceRoom.getAll", query = "SELECT c from ConferenceRoom c WHERE c.state = cvut.reservation.system.enums.State.OPEN"),
+        @NamedQuery(name = "ConferenceRoom.getPrioritized", query = "SELECT c from ConferenceRoom c " +
+                "WHERE c.prioritization = TRUE and c.state = cvut.reservation.system.enums.State.OPEN")
 })
 public class ConferenceRoom extends AbstractEntity{
 
@@ -39,16 +42,24 @@ public class ConferenceRoom extends AbstractEntity{
 
 
     @Basic(optional = false)
-    @Column(nullable = false)
     private Boolean prioritization;
 
     @ElementCollection(fetch = FetchType.EAGER)
     private List<SpecialEquipment> specialEquipments;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(cascade = CascadeType.PERSIST,optional = false)
     @JoinColumn(nullable = false)
     private Building building;
 
+
+
+    public Boolean getPrioritization() {
+        return prioritization;
+    }
+
+    public void setPrioritization(Boolean prioritization) {
+        this.prioritization = prioritization;
+    }
 
     public String getName() {
         return name;

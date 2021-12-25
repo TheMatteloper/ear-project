@@ -3,6 +3,9 @@ package cvut.reservation.system.model;
 import javax.persistence.*;
 
 @Entity
+@NamedQueries({
+        @NamedQuery(name = "Building.findBuilding", query = "SELECT c from Building  c WHERE :address = c.address and :name = c.name")
+})
 public class Building extends AbstractEntity {
 
     @Basic(optional = false)

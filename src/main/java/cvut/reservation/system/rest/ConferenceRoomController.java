@@ -1,5 +1,6 @@
 package cvut.reservation.system.rest;
 
+import cvut.reservation.system.enums.State;
 import cvut.reservation.system.model.ConferenceRoom;
 import cvut.reservation.system.rest.util.RestUtils;
 import cvut.reservation.system.service.BuildingService;
@@ -33,12 +34,38 @@ public class ConferenceRoomController {
         return conferenceRoomService.getAllConferenceRooms();
     }
 
-    @PostMapping(value = "/{id}/create",consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Void> createConferenceRoom(@PathVariable Integer id,@RequestBody ConferenceRoom conferenceRoom) {
-        buildingService.getById(id);
-        //to do
+    //set to existing building or create new
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Void> createConferenceRoom(@RequestBody ConferenceRoom conferenceRoom) {
         conferenceRoomService.createConferenceRoom(conferenceRoom);
+
         final HttpHeaders headers = RestUtils.createLocationHeaderFromCurrentUri("/{id}", conferenceRoom.getId());
         return new ResponseEntity<>(headers, HttpStatus.CREATED);
+    }
+
+    @GetMapping
+    public List<ConferenceRoom> getConferenceRooms(){
+        return conferenceRoomService.getAllConferenceRooms();
+    }
+
+    @GetMapping(value = "/prioritized")
+    public List<ConferenceRoom> getPrioritizedConferenceRooms(){
+        return conferenceRoomService.getPrioritized();
+    }
+
+    @PutMapping(value = "/{id}/{val}")
+    @ResponseStatus(HttpStatus.CREATED)
+    public void setState(@PathVariable Integer id,@PathVariable State val){
+        if(val == State.OPEN){
+            conferenceRoomService.setOpen(conferenceRoomService.findById(id));
+        }else {
+            conferenceRoomService.setClosed(conferenceRoomService.findById(id));
+        }
+    }
+
+    @PutMapping(value = "/{id}/{val}/prioritization")
+    @ResponseStatus(HttpStatus.CREATED)
+    public void setPrioritization(@PathVariable Integer id,@PathVariable Boolean val){
+        conferenceRoomService.setPrioritization(conferenceRoomService.findById(id),val);
     }
 }

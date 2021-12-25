@@ -2,10 +2,12 @@ package cvut.reservation.system.dao;
 
 import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.model.Person;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class CustomerDao extends BaseDao<Customer>{
 
-    protected CustomerDao(Class<Customer> type) {
+    protected CustomerDao() {
         super(Customer.class);
     }
 
