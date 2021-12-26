@@ -37,7 +37,7 @@ public class OrderService {
      * @return new order
      */
     @Transactional
-    public Order creat(Reservation reservation) {
+    public Order create(Reservation reservation) {
         Objects.requireNonNull(reservation);
         final Order order = new Order(reservation);
         if (reservation.getOwner() == null) {
