@@ -10,6 +10,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Objects;
+
 @Service
 public class CustomerService {
 
@@ -23,11 +25,10 @@ public class CustomerService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    private void persist(Customer user) {
-        //Admin cannot shop under his administrator account
-        if (!user.isAdmin()) {
-            user.setReservation(new Reservation());
-        }
+    public void persist(Customer customer) {
+        Objects.requireNonNull(customer);
+        customer.encodePassword(passwordEncoder);
+        dao.persist(customer);
     }
 
 
@@ -36,6 +37,7 @@ public class CustomerService {
         return dao.findByUsername(username) != null;
     }*/ //potreba zrprovoznit v modelu
 
+    /*
     public Reservation getCurrentReservation() {
         final Customer currentUser = SecurityUtils.getCurrrentUser();
         assert currentUser != null;
@@ -45,4 +47,17 @@ public class CustomerService {
         return currentUser.getReservation();
     }
 
+     */
+
+    /*
+    public Customer getCurrentCustomer() {
+        final Customer currentCustomer = SecurityUtils.getCurrentUser();
+        assert currentCustomer != null;
+        if (currentCustomer.isAdmin()) {
+            throw new CartAccessException("Admin cannot shop, so it does not have a cart either.");
+        }
+        return currentUser.getCart();
+    }
+
+     */
 }

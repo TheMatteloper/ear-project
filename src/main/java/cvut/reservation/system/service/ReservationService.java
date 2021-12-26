@@ -44,4 +44,9 @@ public class ReservationService {
         reservation.removeItem(toRemove);
         dao.update(reservation);
     }
+
+    @Transactional
+    public void persist(Reservation reservation){
+        dao.persist(reservation);
+    }
 }

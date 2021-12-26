@@ -2,6 +2,7 @@ package cvut.reservation.system.model;
 
 import cvut.reservation.system.enums.Position;
 import cvut.reservation.system.enums.Salutation;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import javax.persistence.*;
 import java.util.Date;
@@ -124,6 +125,10 @@ public abstract class Person{
 
     public void erasePassword() {
         this.password = null;
+    }
+
+    public void  encodePassword(PasswordEncoder encoder){
+        this.password = encoder.encode(password);
     }
 
 
