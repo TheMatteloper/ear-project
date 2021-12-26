@@ -16,6 +16,10 @@ public class Customer extends Person {
     @JoinColumn(name = "reservation_id")
     private List<Reservation> reservations;
 
+    public Position getPosition() {
+        return position;
+    }
+
     //mozna zustane, nevim security
     @Basic(optional = false)
     @Column(nullable = false)

@@ -23,11 +23,14 @@ public class CustomerService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    private void persist(Customer user) {
+    public void persist(Customer user) {
+        /*
         //Admin cannot shop under his administrator account
         if (!user.isAdmin()) {
             user.setReservation(new Reservation());
         }
+         */
+        dao.persist(user);
     }
 
 
@@ -36,6 +39,7 @@ public class CustomerService {
         return dao.findByUsername(username) != null;
     }*/ //potreba zrprovoznit v modelu
 
+    /*
     public Reservation getCurrentReservation() {
         final Customer currentUser = SecurityUtils.getCurrrentUser();
         assert currentUser != null;
@@ -44,5 +48,7 @@ public class CustomerService {
         }
         return currentUser.getReservation();
     }
+
+     */
 
 }
