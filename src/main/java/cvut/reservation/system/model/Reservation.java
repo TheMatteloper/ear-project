@@ -1,6 +1,8 @@
 package cvut.reservation.system.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import javax.persistence.*;
 import java.util.*;
 
@@ -10,6 +12,10 @@ public class Reservation extends AbstractEntity {
     @Basic(optional = false)
     @Column(nullable = false)
     private Date dateOfReservationsCreation;
+
+    @JsonIgnore
+    @OneToOne(mappedBy = "reservation", optional = false)
+    private Customer owner;
 
     @OneToMany
     @JoinColumn(nullable = false, name = "reservationItem_id")
@@ -25,7 +31,7 @@ public class Reservation extends AbstractEntity {
         if (existing.isPresent()) {
             System.err.println("Item is already in the reservation"); //zbytecne
         } else {*/
-            reservationItems.add(item);
+            //reservationItems.add(item);
         //} //tady je otazka jestli vubec toto musime resit, protoze u nas je jenom 1 vec, ale spise budeme muset resit casy
         //nevim jestli je to tady misto pro logiku typu jestlize udelam 1 rezervaci na 8:30 do 9:00 do mistnosti m1
         //a pak si udelam druhou na 8:15 do 8:40 do mistnosti m1 tak to by nemelo povolit
@@ -67,9 +73,9 @@ public class Reservation extends AbstractEntity {
         this.reservationItems = reservationItems;
     }
 
-
-
-
+    public Customer getOwner() {
+        return owner;
+    }
 }
 
 

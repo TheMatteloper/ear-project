@@ -7,6 +7,7 @@ import javax.persistence.Id;
 import java.util.Date;
 
 @Entity
+//TODO namedQuery
 public class TimeSlot extends AbstractEntity {
 
     //vytvoří se předem třeba na rok
