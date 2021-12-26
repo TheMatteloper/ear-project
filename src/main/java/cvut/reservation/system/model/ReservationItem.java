@@ -4,33 +4,6 @@ import javax.persistence.*;
 import java.util.List;
 
 @Entity
-public class ReservationItem extends AbstractEntity {
-
-    private Integer cost;
-
-    @ManyToOne
-    @JoinColumn(nullable = false)
-    private ConferenceRoom conferenceRoom;
-
-    @OneToMany
-    @JoinColumn(name = "timeslot_id")
-    private List<TimeSlot> timeSlots;
-
-
-    public Integer getCost() {
-        return cost;
-    }
-
-    public void setCost(Integer cost) {
-        this.cost = cost;
-    }
-
-    public ConferenceRoom getConferenceRooms() {
-        return conferenceRoom;
-    }
-
-    public void setConferenceRooms(ConferenceRoom conferenceRoom) {
-        this.conferenceRoom = conferenceRoom;
-    }
+public class ReservationItem extends Item {
 
 }

@@ -23,7 +23,7 @@ public class CustomerService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    private void persist(Customer user) {
+    public void persist(Customer user) {
         //Admin cannot shop under his administrator account
         if (!user.isAdmin()) {
             user.setReservation(new Reservation());
