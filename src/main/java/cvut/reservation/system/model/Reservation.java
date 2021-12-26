@@ -13,8 +13,9 @@ public class Reservation extends AbstractEntity {
     @Column(nullable = false)
     private Date dateOfReservationsCreation;
 
+    //mappedBy = "customer_id"
     @JsonIgnore
-    @OneToOne(mappedBy = "reservation", optional = false)
+    @OneToOne( optional = false)
     private Customer owner;
 
     @OneToMany
