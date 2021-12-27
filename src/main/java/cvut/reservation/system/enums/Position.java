@@ -1,7 +1,7 @@
 package cvut.reservation.system.enums;
 
 public enum Position {
-    ADMIN("POZCIE_ADMIN"), USER("POZCIE_USER"), RECEPTIONIST("POZCIE_RECEPCNI"), ROOM_MANAGER("POZICE_SPRAVCE");
+    ADMIN("POZCIE_ADMIN"), USER("POZCIE_USER");
 
     private final String name;
 

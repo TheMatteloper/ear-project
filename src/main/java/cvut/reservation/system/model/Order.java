@@ -6,6 +6,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Entity
+@NamedQueries(
+        {@NamedQuery(name = "Order.findAll", query = "SELECT c FROM Order c")}
+)
 @Table(name = "RESERVATION_ORDER")
 public class Order extends AbstractEntity{
 

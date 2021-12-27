@@ -6,12 +6,14 @@ import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.model.Order;
 import cvut.reservation.system.model.Reservation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.Random;
 
+@Service
 public class OrderService {
 
     private static final String ALPHABET = "abcdefghijklmnopqrstuvwxyzABCDEFHIJKLMNOPQRSTUVWXYZ";

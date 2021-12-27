@@ -1,6 +1,7 @@
 package cvut.reservation.system.service;
 
 import cvut.reservation.system.dao.CustomerDao;
+import cvut.reservation.system.enums.Position;
 import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.model.Reservation;
 import cvut.reservation.system.security.SecurityUtils;
@@ -9,6 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Objects;
 
 @Service
 public class CustomerService {
@@ -23,32 +26,34 @@ public class CustomerService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public void persist(Customer user) {
-        /*
-        //Admin cannot shop under his administrator account
-        if (!user.isAdmin()) {
-            user.setReservation(new Reservation());
+    public void persist(Customer customer) {
+        Objects.requireNonNull(customer);
+        customer.encodePassword(passwordEncoder);
+        if (customer.getPosition() == null) {
+            customer.setPosition(Position.USER);
         }
-         */
-        dao.persist(user);
+        createReservation(customer);
+        dao.persist(customer);
     }
 
+    public void createReservation(Customer customer){
+        if(customer.getPosition() == Position.ADMIN){
+            return;
+        }
+        customer.setReservation(new Reservation());
+    }
 
     /*@Transactional(readOnly = true)
     public boolean exists(String username) {
         return dao.findByUsername(username) != null;
     }*/ //potreba zrprovoznit v modelu
 
-    /*
     public Reservation getCurrentReservation() {
-        final Customer currentUser = SecurityUtils.getCurrrentUser();
-        assert currentUser != null;
-        if (currentUser.isAdmin()) {
-            //chyba admin nemuze nakupovat
-        }
-        return currentUser.getReservation();
+        final Customer customer = SecurityUtils.getCurrrentUser();
+        assert customer != null;
+        return customer.getReservation();
     }
 
-     */
+
 
 }

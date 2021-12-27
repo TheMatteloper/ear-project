@@ -26,42 +26,25 @@ import java.security.Principal;
 public class ReservationController {
 
     private final ReservationService reservationService;
-    private final CustomerService userService;
+    private final CustomerService customerService;
 
 
     @Autowired
-    public ReservationController(ReservationService reservationService, CustomerService userService) {
+    public ReservationController(ReservationService reservationService, CustomerService customerService) {
         this.reservationService = reservationService;
-        this.userService = userService;
-    }
-
-    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Void> createReservation(Principal principal, @RequestBody Reservation reservation) {
-        final Authentication auth = (Authentication) principal;
-        reservationService.persist(reservation);
-
-        final HttpHeaders headers = RestUtils.createLocationHeaderFromCurrentUri("/{id}", reservation.getId());
-        return new ResponseEntity<>(headers, HttpStatus.CREATED);
-    }
-
-
-
-    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    public Reservation getReservation() {
-        //return userService.getCurrentReservation();
-        return null;
+        this.customerService = customerService;
     }
 
     @PutMapping(value = "/timeslots", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void addItem(@RequestBody ReservationItem item) {
-        final Reservation reservation = getReservation();
+        final Reservation reservation = customerService.getCurrentReservation();
         reservationService.addItem(reservation, item);
     }
 
     @DeleteMapping(value = "timeslots", consumes = MediaType.APPLICATION_JSON_VALUE)
     public void removeItem(@RequestBody ReservationItem item) {
-        final Reservation reservation = getReservation();
+        final Reservation reservation = customerService.getCurrentReservation();
         reservationService.removeItem(reservation, item);
     }
 }

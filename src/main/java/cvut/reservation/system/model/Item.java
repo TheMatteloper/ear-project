@@ -15,6 +15,14 @@ public abstract class Item extends AbstractEntity{
     @JoinColumn(nullable = false)
     private ConferenceRoom conferenceRoom;
 
+    public List<TimeSlot> getTimeSlots() {
+        return timeSlots;
+    }
+
+    public void setTimeSlots(List<TimeSlot> timeSlots) {
+        this.timeSlots = timeSlots;
+    }
+
     @OneToMany
     @JoinColumn(name = "timeslot_id")
     private List<TimeSlot> timeSlots;
@@ -28,11 +36,11 @@ public abstract class Item extends AbstractEntity{
         this.cost = cost;
     }
 
-    public ConferenceRoom getConferenceRooms() {
+    public ConferenceRoom getConferenceRoom() {
         return conferenceRoom;
     }
 
-    public void setConferenceRooms(ConferenceRoom conferenceRoom) {
+    public void setConferenceRoom(ConferenceRoom conferenceRoom) {
         this.conferenceRoom = conferenceRoom;
     }
 }

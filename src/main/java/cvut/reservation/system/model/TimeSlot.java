@@ -25,5 +25,4 @@ public class TimeSlot extends AbstractEntity {
     private Integer price;
 
 
-
 }
