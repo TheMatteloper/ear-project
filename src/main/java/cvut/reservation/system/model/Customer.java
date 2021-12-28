@@ -11,6 +11,9 @@ import java.util.List;
 @Table(name = "CUSTOMER")
 public class Customer extends Person {
 
+    @Basic(optional = false)
+    @Column(nullable = false)
+    private Position position;
 
     public Reservation getReservation() {
         return reservation;
@@ -31,10 +34,8 @@ public class Customer extends Person {
         this.position = position;
     }
 
-    //mozna zustane, nevim security
-    @Basic(optional = false)
-    @Column(nullable = false)
-    private Position position;
+
+
 
 
 

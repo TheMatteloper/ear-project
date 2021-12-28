@@ -56,7 +56,7 @@ public class SystemInitializer {
         admin.setFirstName("System");
         admin.setLastName("Administrator");
         admin.setPassword("adm1n");
-        admin.setPosition(Position.ADMIN);
+        admin.setPositon(Position.ADMIN);
         LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
         userService.persist(admin);
     }

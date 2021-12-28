@@ -12,6 +12,10 @@ public class RoomManager extends Person {
     @JoinColumn(nullable = false)
     private List<ConferenceRoom> conferenceRooms;
 
+    @Basic(optional = false)
+    @Column(nullable = false)
+    private Position position;
+
     public List<ConferenceRoom> getConferenceRoom() {
         return conferenceRooms;
     }
@@ -55,5 +59,21 @@ public class RoomManager extends Person {
         }else {
             //not contains
         }
+    }
+
+    public List<ConferenceRoom> getConferenceRooms() {
+        return conferenceRooms;
+    }
+
+    public void setConferenceRooms(List<ConferenceRoom> conferenceRooms) {
+        this.conferenceRooms = conferenceRooms;
+    }
+
+    public Position getPosition() {
+        return position;
+    }
+
+    public void setPosition(Position position) {
+        this.position = position;
     }
 }
