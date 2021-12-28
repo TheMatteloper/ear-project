@@ -2,10 +2,10 @@ package cvut.reservation.system.security;
 
 import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.security.model.AuthenticationToken;
+import cvut.reservation.system.security.model.UserDetails;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.context.SecurityContextImpl;
-import org.springframework.security.core.userdetails.UserDetails;
 
 public class SecurityUtils {
 
@@ -16,8 +16,7 @@ public class SecurityUtils {
         final SecurityContext context = SecurityContextHolder.getContext();
         assert context != null;
         final UserDetails userDetails = (UserDetails) context.getAuthentication().getDetails();
-        //return userDetails.getUser; //je potreba mit namedQuery (asi]
-        return null;
+        return userDetails.getUser();
     }
 
     /**

@@ -27,15 +27,6 @@ public class Reservation extends AbstractEntity {
         if (reservationItems == null) {
             this.reservationItems = new ArrayList<>();
         }
-       /* final Optional<ReservationItem> existing = reservationItems.stream().filter(it -> it.getId()
-                .equals(item.getId())).findAny();
-        if (existing.isPresent()) {
-            System.err.println("Item is already in the reservation"); //zbytecne
-        } else {*/
-            //reservationItems.add(item);
-        //} //tady je otazka jestli vubec toto musime resit, protoze u nas je jenom 1 vec, ale spise budeme muset resit casy
-        //nevim jestli je to tady misto pro logiku typu jestlize udelam 1 rezervaci na 8:30 do 9:00 do mistnosti m1
-        //a pak si udelam druhou na 8:15 do 8:40 do mistnosti m1 tak to by nemelo povolit
     }
 
     public void removeItem(ReservationItem item) {

@@ -1,6 +1,7 @@
 package cvut.reservation.system.security.model;
 
 import cvut.reservation.system.model.Customer;
+import cvut.reservation.system.model.Person;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
@@ -67,11 +68,11 @@ public class UserDetails implements org.springframework.security.core.userdetail
         return true;
     }
 
-    public Customer getUser() {
-        return user;
-    }
-
     public void eraseCredentials() {
         user.erasePassword();
+    }
+
+    public Customer getUser() {
+        return user;
     }
 }

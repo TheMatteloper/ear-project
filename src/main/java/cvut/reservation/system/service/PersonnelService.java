@@ -2,9 +2,10 @@ package cvut.reservation.system.service;
 
 import cvut.reservation.system.dao.ConferenceRoomDao;
 import cvut.reservation.system.dao.PersonDao;
-import cvut.reservation.system.model.ConferenceRoom;
-import cvut.reservation.system.model.RoomManager;
+import cvut.reservation.system.enums.Position;
+import cvut.reservation.system.model.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.transaction.Transactional;
@@ -15,11 +16,13 @@ public class PersonnelService {
 
     private final PersonDao personDao;
     private final ConferenceRoomDao conferenceRoomDao;
+    private final PasswordEncoder passwordEncoder;
 
     @Autowired
-    public PersonnelService(PersonDao personDao, ConferenceRoomDao conferenceRoomDao) {
+    public PersonnelService(PersonDao personDao, ConferenceRoomDao conferenceRoomDao, PasswordEncoder passwordEncoder) {
         this.personDao = personDao;
         this.conferenceRoomDao = conferenceRoomDao;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Transactional
@@ -39,4 +42,20 @@ public class PersonnelService {
         roomManager.removeConferenceRoom(conferenceRoom);
         personDao.update(roomManager);
     }
+
+    @Transactional(readOnly = true)
+    public boolean exists(String username) {
+        return personDao.findByUsername(username) != null;
+    }
+
+    @Transactional
+    public void persist(Person person){
+        Objects.requireNonNull(person);
+        person.encodePassword(passwordEncoder);
+        if (person.getPosition() == null) {
+            person.setPosition(Position.USER);
+        }
+        personDao.persist(person);
+    }
+
 }

@@ -30,13 +30,8 @@ public class Customer extends Person {
         return position;
     }
 
+    @Override
     public void setPosition(Position position) {
         this.position = position;
     }
-
-
-
-
-
-
 }

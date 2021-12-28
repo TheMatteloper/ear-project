@@ -7,12 +7,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import javax.persistence.*;
 import java.util.Date;
 
-/*
+
 @NamedQueries({
         @NamedQuery(name = "Person.findByUsername", query = "SELECT p FROM Person p WHERE p.username = :username")
 })
- */
-
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public abstract class Person{
@@ -48,6 +46,9 @@ public abstract class Person{
     @Column(nullable = false)
     private String address;
 
+    @Basic(optional = false)
+    @Column(nullable = false)
+    private Position position;
 
     @Basic(optional = false)
     private String password; //budeme jeste hashovat a solit
@@ -131,5 +132,19 @@ public abstract class Person{
         this.password = encoder.encode(password);
     }
 
+    public Salutation getSalutation() {
+        return salutation;
+    }
 
+    public void setSalutation(Salutation salutation) {
+        this.salutation = salutation;
+    }
+
+    public Position getPosition() {
+        return position;
+    }
+
+    public void setPosition(Position position) {
+        this.position = position;
+    }
 }

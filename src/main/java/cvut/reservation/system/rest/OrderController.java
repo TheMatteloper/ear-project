@@ -13,6 +13,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -57,7 +58,7 @@ public class OrderController {
         }
         final AuthenticationToken auth = (AuthenticationToken) principal;
         if (auth.getPrincipal().getUser().getPosition() != Position.ADMIN && !order.getCustomer().getId().equals(auth.getPrincipal().getUSer.getId)) {
-            throw new AccessDeniedException("Cannot acces order of another customer"); //TODO dopsat vyjimku
+            throw new AccessDeniedException("Cannot acces order or another customer");
         }
         return order;
     }

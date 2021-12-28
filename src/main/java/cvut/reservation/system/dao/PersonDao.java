@@ -14,7 +14,6 @@ public class PersonDao extends BaseDao<Person> {
         super(Person.class);
     }
 
-    /* //musi toto byt zakomentovane?
     public Person findByUsername(String username) {
         try {
             return em.createNamedQuery("Person.findByUsername", Person.class).setParameter("username", username)
@@ -23,6 +22,4 @@ public class PersonDao extends BaseDao<Person> {
             return null;
         }
     }
-    */
-
 }

@@ -63,7 +63,7 @@ public class OrderService {
         customer.setPassword(sb.toString());
         userService.persist(customer);
         return customer;
-    } //asi zbytecne?
+    }
 
     private void clearReservation(Reservation reservation) {
         reservation.getReservationItems().clear();

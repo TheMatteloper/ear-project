@@ -4,6 +4,8 @@ import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.model.Person;
 import org.springframework.stereotype.Repository;
 
+import javax.persistence.NoResultException;
+
 @Repository
 public class CustomerDao extends BaseDao<Customer>{
 
@@ -11,9 +13,11 @@ public class CustomerDao extends BaseDao<Customer>{
         super(Customer.class);
     }
 
-    /*public Customer findByUsername(String username) {
+    public Customer findByUsername(String username) {
         try {
-            return em.createNamedQuery("Customer.findByUsername", Customer.class).setParameter("username", username).getSingleResult();
+            return em.createNamedQuery("Person.findByUsername", Customer.class).setParameter("username", username).getSingleResult();
+        } catch (NoResultException e){
+            return null;
         }
-    }*/
+    }
 }

@@ -24,12 +24,12 @@ public class SystemInitializer {
      */
     private static final String ADMIN_USERNAME = "ear-admin@fel.cz";
 
-    private final PersonService userService;
+    private final PersonnelService userService;
 
     private final PlatformTransactionManager txManager;
 
     @Autowired
-    public SystemInitializer(PersonService userService,
+    public SystemInitializer(PersonnelService userService,
                              PlatformTransactionManager txManager) {
         this.userService = userService;
         this.txManager = txManager;
@@ -51,12 +51,12 @@ public class SystemInitializer {
         if (userService.exists(ADMIN_USERNAME)) {
             return;
         }
-        final Person admin = new RoomManager();
+        final RoomManager admin = new RoomManager();
         admin.setUsername(ADMIN_USERNAME);
         admin.setFirstName("System");
         admin.setLastName("Administrator");
         admin.setPassword("adm1n");
-        admin.setPositon(Position.ADMIN);
+        admin.setPosition(Position.ADMIN);
         LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
         userService.persist(admin);
     }

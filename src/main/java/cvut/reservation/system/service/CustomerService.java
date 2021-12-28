@@ -43,10 +43,10 @@ public class CustomerService {
         customer.setReservation(new Reservation());
     }
 
-    /*@Transactional(readOnly = true)
+    @Transactional(readOnly = true)
     public boolean exists(String username) {
         return dao.findByUsername(username) != null;
-    }*/ //potreba zrprovoznit v modelu
+    }
 
     public Reservation getCurrentReservation() {
         final Customer customer = SecurityUtils.getCurrrentUser();
