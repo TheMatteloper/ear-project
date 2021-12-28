@@ -1,5 +1,6 @@
 package cvut.reservation.system.rest;
 
+import cvut.reservation.system.enums.Position;
 import cvut.reservation.system.exception.NotFoundException;
 import cvut.reservation.system.model.Order;
 import cvut.reservation.system.model.Reservation;
@@ -55,9 +56,9 @@ public class OrderController {
             throw NotFoundException.create("Order", id);
         }
         final AuthenticationToken auth = (AuthenticationToken) principal;
-        /*if (auth.getPrincipal().getUser().getPosition() != Position.ADMIN && !order.getCustomer().getId().equals(auth.getPrincipal().getUSer.getId))) {
-            throw new AccessDeniedException("Cannot acces order of another customer")
-        }*/ //TODO neco je tu spatne
+        if (auth.getPrincipal().getUser().getPosition() != Position.ADMIN && !order.getCustomer().getId().equals(auth.getPrincipal().getUSer.getId)) {
+            throw new AccessDeniedException("Cannot acces order of another customer"); //TODO dopsat vyjimku
+        }
         return order;
     }
 }
