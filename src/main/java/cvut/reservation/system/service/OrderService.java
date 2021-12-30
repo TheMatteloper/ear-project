@@ -6,6 +6,10 @@ import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.model.Order;
 import cvut.reservation.system.model.Reservation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mail.MailException;
+import org.springframework.mail.MailSender;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,11 +29,23 @@ public class OrderService {
 
     private final CustomerService userService;
 
+    private JavaMailSender mailSender;
+
+    private SimpleMailMessage message;
+
     @Autowired
     public OrderService(OrderDao dao, ReservationDao reservationDao, CustomerService userService) {
         this.dao = dao;
         this.reservationDao = reservationDao;
         this.userService = userService;
+    }
+
+    public void setMessage(SimpleMailMessage message) {
+        this.message = message;
+    }
+
+    public void setMailSender(JavaMailSender mailSender) {
+        this.mailSender = mailSender;
     }
 
     /**
@@ -43,11 +59,22 @@ public class OrderService {
         Objects.requireNonNull(reservation);
         final Order order = new Order(reservation);
         if (reservation.getOwner() == null) {
-            System.err.println("In order to place a reservation you need to be logged"); //TODO
+            System.err.println("In order to place a reservation you need to be logged");
+
         }
         order.setCreated(LocalDateTime.now());
         dao.persist(order);
         clearReservation(reservation);
+
+        SimpleMailMessage msg = new SimpleMailMessage(this.message);
+        msg.setTo(order.getCustomer().getEmail());
+        msg.setFrom("spring.email.from@fmail.com");
+        msg.setText("Vážěný zákazníku,\n Vaše rezervace proběhla úspěšně.");
+        try {
+            this.mailSender.send(msg);
+        } catch (MailException e) {
+            System.err.println(e.getMessage());
+        }
         return order;
     }
 
