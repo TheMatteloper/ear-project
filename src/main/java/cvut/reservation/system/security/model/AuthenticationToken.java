@@ -2,7 +2,7 @@ package cvut.reservation.system.security.model;
 
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
+
 
 import java.security.Principal;
 import java.util.Collection;
@@ -24,7 +24,7 @@ public class AuthenticationToken extends AbstractAuthenticationToken implements 
     }
 
     @Override
-    public Object getPrincipal() {
+    public UserDetails getPrincipal() {
         return userDetails;
     }
 }

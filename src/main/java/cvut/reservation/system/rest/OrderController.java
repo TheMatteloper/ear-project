@@ -57,7 +57,7 @@ public class OrderController {
             throw NotFoundException.create("Order", id);
         }
         final AuthenticationToken auth = (AuthenticationToken) principal;
-        if (auth.getPrincipal().getUser().getPosition() != Position.ADMIN && !order.getCustomer().getId().equals(auth.getPrincipal().getUSer.getId)) {
+        if (auth.getPrincipal().getUser().getPosition() != Position.ADMIN && !order.getCustomer().getId().equals(auth.getPrincipal().getUser().getId())) {
             throw new AccessDeniedException("Cannot acces order or another customer");
         }
         return order;

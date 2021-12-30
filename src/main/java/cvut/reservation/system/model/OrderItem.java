@@ -5,7 +5,7 @@ import javax.persistence.*;
 @Entity
 @NamedQueries(
         {@NamedQuery(name = "OrderItem.findByConferenceRoom", query = "SELECT c FROM Order c " +
-                "WHERE :conferenceRoom = OrderItem.conferenceRoom")}
+                "WHERE :conferenceRoom = c.id")}
 )
 @DiscriminatorValue("ORDER")
 public class OrderItem extends Item{

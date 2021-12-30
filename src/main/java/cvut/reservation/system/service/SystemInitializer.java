@@ -2,6 +2,7 @@ package cvut.reservation.system.service;
 
 
 import cvut.reservation.system.enums.Position;
+import cvut.reservation.system.enums.Salutation;
 import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.model.Person;
 import cvut.reservation.system.model.RoomManager;
@@ -57,6 +58,10 @@ public class SystemInitializer {
         admin.setLastName("Administrator");
         admin.setPassword("adm1n");
         admin.setPosition(Position.ADMIN);
+        admin.setAddress("FEL");
+        admin.setEmail("email@com.cz");
+        admin.setSalutation(Salutation.MR);
+        admin.setTelephoneNumber(123);
         LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
         userService.persist(admin);
     }

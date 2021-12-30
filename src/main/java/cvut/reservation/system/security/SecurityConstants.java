@@ -1,5 +1,8 @@
 package cvut.reservation.system.security;
 
+import org.springframework.stereotype.Service;
+
+
 public class SecurityConstants {
 
     private SecurityConstants() {

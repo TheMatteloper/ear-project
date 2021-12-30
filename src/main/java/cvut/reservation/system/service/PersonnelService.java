@@ -42,8 +42,8 @@ public class PersonnelService {
         roomManager.removeConferenceRoom(conferenceRoom);
         personDao.update(roomManager);
     }
-
-    @Transactional(readOnly = true)
+    //readOnly = true
+    @Transactional()
     public boolean exists(String username) {
         return personDao.findByUsername(username) != null;
     }
