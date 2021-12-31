@@ -3,8 +3,6 @@ package cvut.reservation.system.service;
 
 import cvut.reservation.system.enums.Position;
 import cvut.reservation.system.enums.Salutation;
-import cvut.reservation.system.model.Customer;
-import cvut.reservation.system.model.Person;
 import cvut.reservation.system.model.RoomManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,12 +23,12 @@ public class SystemInitializer {
      */
     private static final String ADMIN_USERNAME = "ear-admin@fel.cz";
 
-    private final PersonnelService userService;
+    private final RoomManagerService userService;
 
     private final PlatformTransactionManager txManager;
 
     @Autowired
-    public SystemInitializer(PersonnelService userService,
+    public SystemInitializer(RoomManagerService userService,
                              PlatformTransactionManager txManager) {
         this.userService = userService;
         this.txManager = txManager;

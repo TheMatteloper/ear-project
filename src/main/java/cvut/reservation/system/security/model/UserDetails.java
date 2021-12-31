@@ -2,6 +2,7 @@ package cvut.reservation.system.security.model;
 
 import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.model.Person;
+import cvut.reservation.system.model.RoomManager;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
@@ -9,18 +10,21 @@ import java.util.*;
 
 public class UserDetails implements org.springframework.security.core.userdetails.UserDetails {
 
-    private Customer user;
+    private Person user;
+
+
 
     private final Set<GrantedAuthority> authoririties;
 
-    public UserDetails(Customer user) {
+    public UserDetails(Person user) {
         Objects.requireNonNull(user);
         this.user = user;
         this.authoririties = new HashSet<>();
         addUserRole();
     }
 
-    public UserDetails(Customer user, Collection<GrantedAuthority> authorities) {
+
+    public UserDetails(Person user, Collection<GrantedAuthority> authorities) {
         Objects.requireNonNull(user);
         Objects.requireNonNull(authorities);
         this.user = user;
@@ -29,9 +33,11 @@ public class UserDetails implements org.springframework.security.core.userdetail
         this.authoririties.addAll(authorities);
     }
 
+
     private void addUserRole() {
         authoririties.add(new SimpleGrantedAuthority(user.getPosition().toString()));
     }
+
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -72,7 +78,7 @@ public class UserDetails implements org.springframework.security.core.userdetail
         user.erasePassword();
     }
 
-    public Customer getUser() {
+    public Person getUser() {
         return user;
     }
 }

@@ -1,5 +1,6 @@
 package cvut.reservation.system.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cvut.reservation.system.enums.Position;
 import cvut.reservation.system.enums.Salutation;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -46,6 +47,7 @@ public abstract class Person{
     @Column(nullable = false)
     private String address;
 
+    @JsonIgnore
     @Basic(optional = false)
     @Column(nullable = false)
     private Position position;

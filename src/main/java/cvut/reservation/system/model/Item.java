@@ -1,5 +1,7 @@
 package cvut.reservation.system.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import javax.persistence.*;
 import java.util.List;
 
@@ -8,7 +10,7 @@ import java.util.List;
 @DiscriminatorColumn(name = "ITEM_TYPE")
 public abstract class Item extends AbstractEntity{
 
-
+    @JsonIgnore
     private Integer cost;
 
     @ManyToOne

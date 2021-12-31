@@ -9,11 +9,12 @@ import java.util.List;
 
 @Entity
 @Table(name = "CUSTOMER")
+@NamedQueries({
+        @NamedQuery(name = "Customer.findByUsername", query = "SELECT p FROM Customer p WHERE p.username = :username")
+})
 public class Customer extends Person {
 
-    @Basic(optional = false)
-    @Column(nullable = false)
-    private Position position;
+
 
     public Reservation getReservation() {
         return reservation;
@@ -26,12 +27,5 @@ public class Customer extends Person {
     @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Reservation reservation;
 
-    public Position getPosition() {
-        return position;
-    }
 
-    @Override
-    public void setPosition(Position position) {
-        this.position = position;
-    }
 }

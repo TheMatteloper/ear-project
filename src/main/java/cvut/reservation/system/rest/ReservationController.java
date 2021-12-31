@@ -22,7 +22,7 @@ import java.security.Principal;
 
 @RestController
 @RequestMapping("/rest/reservation")
-@PreAuthorize("hasAnyRole('POZICE_ADMIN', 'POZICE_USER', 'POZICE_RECEPNI')")
+@PreAuthorize("hasAnyRole('POZICE_ADMIN', 'POZICE_USER')")
 public class ReservationController {
 
     private final ReservationService reservationService;
@@ -42,7 +42,7 @@ public class ReservationController {
         reservationService.addItem(reservation, item);
     }
 
-    @DeleteMapping(value = "timeslots", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @DeleteMapping(value = "/timeslots", consumes = MediaType.APPLICATION_JSON_VALUE)
     public void removeItem(@RequestBody ReservationItem item) {
         final Reservation reservation = customerService.getCurrentReservation();
         reservationService.removeItem(reservation, item);

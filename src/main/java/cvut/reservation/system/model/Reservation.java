@@ -9,8 +9,8 @@ import java.util.*;
 @Entity
 public class Reservation extends AbstractEntity {
 
-    @Basic(optional = false)
-    @Column(nullable = false)
+
+
     private Date dateOfReservationsCreation;
 
     //mappedBy = "customer_id"

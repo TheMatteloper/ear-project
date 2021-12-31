@@ -5,6 +5,9 @@ import cvut.reservation.system.enums.Position;
 import javax.persistence.*;
 import java.util.*;
 
+@NamedQueries({
+        @NamedQuery(name = "RoomManger.findByUsername", query = "SELECT p FROM RoomManager p WHERE p.username = :username")
+})
 @Entity
 public class RoomManager extends Person {
 

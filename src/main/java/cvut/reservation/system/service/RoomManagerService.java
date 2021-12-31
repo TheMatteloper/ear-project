@@ -1,7 +1,7 @@
 package cvut.reservation.system.service;
 
 import cvut.reservation.system.dao.ConferenceRoomDao;
-import cvut.reservation.system.dao.PersonDao;
+import cvut.reservation.system.dao.RoomManagerDao;
 import cvut.reservation.system.enums.Position;
 import cvut.reservation.system.model.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,15 +12,15 @@ import javax.transaction.Transactional;
 import java.util.Objects;
 
 @Service
-public class PersonnelService {
+public class RoomManagerService {
 
-    private final PersonDao personDao;
+    private final RoomManagerDao roomManagerDao;
     private final ConferenceRoomDao conferenceRoomDao;
     private final PasswordEncoder passwordEncoder;
 
     @Autowired
-    public PersonnelService(PersonDao personDao, ConferenceRoomDao conferenceRoomDao, PasswordEncoder passwordEncoder) {
-        this.personDao = personDao;
+    public RoomManagerService(RoomManagerDao roomManagerDao, ConferenceRoomDao conferenceRoomDao, PasswordEncoder passwordEncoder) {
+        this.roomManagerDao = roomManagerDao;
         this.conferenceRoomDao = conferenceRoomDao;
         this.passwordEncoder = passwordEncoder;
     }
@@ -31,7 +31,7 @@ public class PersonnelService {
         Objects.requireNonNull(roomManager);
 
         roomManager.addConferenceRoom(conferenceRoom);
-        personDao.update(roomManager);
+        roomManagerDao.update(roomManager);
     }
 
     @Transactional
@@ -40,22 +40,22 @@ public class PersonnelService {
         Objects.requireNonNull(roomManager);
 
         roomManager.removeConferenceRoom(conferenceRoom);
-        personDao.update(roomManager);
+        roomManagerDao.update(roomManager);
     }
     //readOnly = true
     @Transactional()
     public boolean exists(String username) {
-        return personDao.findByUsername(username) != null;
+        return roomManagerDao.findByUsername(username) != null;
     }
 
     @Transactional
-    public void persist(Person person){
-        Objects.requireNonNull(person);
-        person.encodePassword(passwordEncoder);
-        if (person.getPosition() == null) {
-            person.setPosition(Position.USER);
+    public void persist(RoomManager roomManager){
+        Objects.requireNonNull(roomManager);
+        roomManager.encodePassword(passwordEncoder);
+        if (roomManager.getPosition() == null) {
+            roomManager.setPosition(Position.ADMIN);
         }
-        personDao.persist(person);
+        roomManagerDao.persist(roomManager);
     }
 
 }

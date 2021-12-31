@@ -15,7 +15,7 @@ public class CustomerDao extends BaseDao<Customer>{
 
     public Customer findByUsername(String username) {
         try {
-            return em.createNamedQuery("Person.findByUsername", Customer.class).setParameter("username", username).getSingleResult();
+            return em.createNamedQuery("Customer.findByUsername", Customer.class).setParameter("username", username).getSingleResult();
         } catch (NoResultException e){
             return null;
         }

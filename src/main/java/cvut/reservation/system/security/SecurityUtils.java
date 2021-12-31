@@ -1,6 +1,7 @@
 package cvut.reservation.system.security;
 
 import cvut.reservation.system.model.Customer;
+import cvut.reservation.system.model.Person;
 import cvut.reservation.system.security.model.AuthenticationToken;
 import cvut.reservation.system.security.model.UserDetails;
 import org.springframework.security.core.context.SecurityContext;
@@ -12,7 +13,7 @@ public class SecurityUtils {
     /**
      * Returns current user
      */
-    public static Customer getCurrrentUser() {
+    public static Person getCurrrentUser() {
         final SecurityContext context = SecurityContextHolder.getContext();
         assert context != null;
         final UserDetails userDetails = (UserDetails) context.getAuthentication().getDetails();

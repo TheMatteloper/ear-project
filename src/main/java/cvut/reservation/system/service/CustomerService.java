@@ -26,6 +26,7 @@ public class CustomerService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @Transactional
     public void persist(Customer customer) {
         Objects.requireNonNull(customer);
         customer.encodePassword(passwordEncoder);
@@ -49,7 +50,7 @@ public class CustomerService {
     }
 
     public Reservation getCurrentReservation() {
-        final Customer customer = SecurityUtils.getCurrrentUser();
+        final Customer customer = (Customer) SecurityUtils.getCurrrentUser();
         assert customer != null;
         return customer.getReservation();
     }
