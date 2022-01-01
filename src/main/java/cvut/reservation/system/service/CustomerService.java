@@ -41,7 +41,9 @@ public class CustomerService {
         if(customer.getPosition() == Position.ADMIN){
             return;
         }
-        customer.setReservation(new Reservation());
+        Reservation reservation = new Reservation();
+        reservation.setOwner(customer);
+        customer.setReservation(reservation);
     }
 
     @Transactional(readOnly = true)

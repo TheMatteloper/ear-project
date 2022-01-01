@@ -13,6 +13,7 @@ public class RoomManager extends Person {
 
     @ManyToMany
     @JoinColumn(nullable = false)
+    @OrderBy("name")
     private List<ConferenceRoom> conferenceRooms;
 
 

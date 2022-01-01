@@ -13,6 +13,7 @@ public abstract class Item extends AbstractEntity{
     @JsonIgnore
     private Integer cost;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(nullable = false)
     private ConferenceRoom conferenceRoom;
@@ -25,8 +26,9 @@ public abstract class Item extends AbstractEntity{
         this.timeSlots = timeSlots;
     }
 
-    @OneToMany
+    @OneToMany(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "timeslot_id")
+    @OrderBy("dateFrom")
     private List<TimeSlot> timeSlots;
 
 

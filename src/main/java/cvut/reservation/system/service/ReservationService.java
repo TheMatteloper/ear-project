@@ -1,9 +1,7 @@
 package cvut.reservation.system.service;
 
-import cvut.reservation.system.dao.OrderDao;
-import cvut.reservation.system.dao.OrderItemDao;
-import cvut.reservation.system.dao.ReservationDao;
-import cvut.reservation.system.dao.ReservationItemDao;
+import cvut.reservation.system.dao.*;
+import cvut.reservation.system.exception.NotFoundException;
 import cvut.reservation.system.exception.OccupiedException;
 import cvut.reservation.system.model.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,13 +18,16 @@ public class ReservationService {
     private final OrderDao orderDao;
     private final ReservationItemDao itemDao;
     private final OrderItemDao orderItemDao;
+    private final ConferenceRoomDao conferenceRoomDao;
 
     @Autowired
-    public ReservationService(ReservationDao dao, ReservationItemDao itemDao, OrderDao orderDao, OrderItemDao orderItemDao) {
+    public ReservationService(ReservationDao dao, ReservationItemDao itemDao, OrderDao orderDao,
+                              OrderItemDao orderItemDao, ConferenceRoomDao conferenceRoomDao) {
         this.dao = dao;
         this.itemDao = itemDao;
         this.orderDao = orderDao;
         this.orderItemDao = orderItemDao;
+        this.conferenceRoomDao = conferenceRoomDao;
     }
 
     /**
@@ -34,9 +35,14 @@ public class ReservationService {
      */
 
     @Transactional
-    public void addItem(Reservation reservation, ReservationItem itemToAdd) {
+    public void addItem(Reservation reservation, ReservationItem itemToAdd, Integer id) {
         Objects.requireNonNull(reservation);
         Objects.requireNonNull(itemToAdd);
+
+        ConferenceRoom conferenceRoom = conferenceRoomDao.find(id);
+        if(conferenceRoom == null){
+            throw  new NotFoundException("ConferenceRoom not exist");
+        }
 
         List<OrderItem> orderItemList = orderItemDao.findByConferenceRoom(itemToAdd.getConferenceRoom());
         for(OrderItem o: orderItemList){
@@ -46,6 +52,7 @@ public class ReservationService {
                 }
             }
         }
+
         reservation.addItem(itemToAdd);
         dao.update(reservation);
     }

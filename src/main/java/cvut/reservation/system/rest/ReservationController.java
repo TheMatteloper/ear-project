@@ -22,7 +22,8 @@ import java.security.Principal;
 
 @RestController
 @RequestMapping("/rest/reservation")
-@PreAuthorize("hasAnyRole('POZICE_ADMIN', 'POZICE_USER')")
+//@PreAuthorize("hasAnyRole('POZICE_ADMIN', 'POZICE_USER')")
+@PreAuthorize("permitAll()")
 public class ReservationController {
 
     private final ReservationService reservationService;
@@ -35,11 +36,11 @@ public class ReservationController {
         this.customerService = customerService;
     }
 
-    @PutMapping(value = "/timeslots", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PutMapping(value = "/timeslots/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void addItem(@RequestBody ReservationItem item) {
+    public void addItem(@PathVariable Integer id,@RequestBody ReservationItem item) {
         final Reservation reservation = customerService.getCurrentReservation();
-        reservationService.addItem(reservation, item);
+        reservationService.addItem(reservation, item, id);
     }
 
     @DeleteMapping(value = "/timeslots", consumes = MediaType.APPLICATION_JSON_VALUE)

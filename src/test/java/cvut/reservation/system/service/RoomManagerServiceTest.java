@@ -1,9 +1,7 @@
 package cvut.reservation.system.service;
 
-import cvut.reservation.system.enums.Position;
 import cvut.reservation.system.model.ConferenceRoom;
 import cvut.reservation.system.model.RoomManager;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -26,7 +24,7 @@ public class RoomManagerServiceTest {
     private EntityManager em;
 
     @Autowired
-    private PersonnelService sut;
+    private RoomManagerService sut;
 
     @Test
     public void addConferenceRoom(){

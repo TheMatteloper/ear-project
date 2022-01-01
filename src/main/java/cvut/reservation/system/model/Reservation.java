@@ -18,8 +18,8 @@ public class Reservation extends AbstractEntity {
     @OneToOne( optional = false)
     private Customer owner;
 
-    @OneToMany
-    @JoinColumn(nullable = false, name = "reservationItem_id")
+
+    @OneToMany(cascade = CascadeType.PERSIST)
     private List<ReservationItem> reservationItems;
 
     public void addItem(ReservationItem item) {
@@ -27,6 +27,7 @@ public class Reservation extends AbstractEntity {
         if (reservationItems == null) {
             this.reservationItems = new ArrayList<>();
         }
+        reservationItems.add(item);
     }
 
     public void removeItem(ReservationItem item) {
@@ -67,6 +68,10 @@ public class Reservation extends AbstractEntity {
 
     public Customer getOwner() {
         return owner;
+    }
+
+    public void setOwner(Customer owner) {
+        this.owner = owner;
     }
 }
 

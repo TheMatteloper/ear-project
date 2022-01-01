@@ -21,6 +21,7 @@ public class Order extends AbstractEntity{
 
     @OneToMany(cascade = CascadeType.PERSIST, orphanRemoval = true)
     @JoinColumn(name = "order_id")
+    @OrderBy("cost")
     private List<OrderItem> items;
 
     public Order() {
