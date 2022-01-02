@@ -1,0 +1,176 @@
+{
+	"info": {
+		"_postman_id": "1de80d6c-27c6-415f-8fa0-df6787f7c111",
+		"name": "test_order",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "login user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/j_spring_security_check?username=user&password=1234",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"j_spring_security_check"
+					],
+					"query": [
+						{
+							"key": "username",
+							"value": "user"
+						},
+						{
+							"key": "password",
+							"value": "1234"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reservation",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "adm1n",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "ear-admin@fel.cz",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"timeSlots\":[{\"dateFrom\":\"2020-11-12 12:00\",\"dateTo\":\"2020-11-12 13:00\"}]}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/reservation/timeslots/5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"reservation",
+						"timeslots",
+						"5"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reservation_2",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "adm1n",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "ear-admin@fel.cz",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"timeSlots\":[{\"dateFrom\":\"2020-10-12 10:00\",\"dateTo\":\"2020-10-12 11:00\"}]}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/reservation/timeslots/5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"reservation",
+						"timeslots",
+						"5"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "order",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/orders",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get order",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/orders/14",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"orders",
+						"14"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

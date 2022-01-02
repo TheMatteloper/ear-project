@@ -1,0 +1,316 @@
+{
+	"info": {
+		"_postman_id": "a6da6d64-354a-4b47-9173-74f1a2fcc055",
+		"name": "test_login_admin_insert_buildings_conference_rooms",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "login admin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/j_spring_security_check?username=ear-admin@fel.cz&password=adm1n",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"j_spring_security_check"
+					],
+					"query": [
+						{
+							"key": "username",
+							"value": "ear-admin@fel.cz"
+						},
+						{
+							"key": "password",
+							"value": "adm1n"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "insert building",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"address\":\"praha 124\",\"name\":\"hilton\"}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/building",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"building"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "insert conference room",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"name\":\"lala\", \"designation\":\"qqq\",\"numberOfSeats\":\"20\",\"costPerHour\":\"120\",\"size\":\"llaq\",\"state\":\"OPEN\",\"prioritization\":\"false\",\"specialEquipments\":\"qq\",\"building\":{\"address\":\"praha 124\",\"name\":\"hilton\"}}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/conference_rooms",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"conference_rooms"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "insert conference room_2",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"name\":\"lalaq\", \"designation\":\"qqqw\",\"numberOfSeats\":\"20\",\"costPerHour\":\"120\",\"size\":\"llaq\",\"state\":\"OPEN\",\"prioritization\":\"false\",\"specialEquipments\":\"qq\",\"building\":{\"address\":\"praha 124\",\"name\":\"hilton\"}}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/conference_rooms",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"conference_rooms"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "insert conference room_3",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"name\":\"lalaqwe\", \"designation\":\"qqqqweq\",\"numberOfSeats\":\"20\",\"costPerHour\":\"120\",\"size\":\"llaq\",\"state\":\"OPEN\",\"prioritization\":\"false\",\"specialEquipments\":\"qq\",\"building\":{\"address\":\"praha 124\",\"name\":\"hilton\"}}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/conference_rooms",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"conference_rooms"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "set Room priritized",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/conference_rooms/5/true/prioritization",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"conference_rooms",
+						"5",
+						"true",
+						"prioritization"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "set room closed",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/conference_rooms/5/CLOSED",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"conference_rooms",
+						"5",
+						"CLOSED"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get conferenecRooms",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/conference_rooms",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"conference_rooms"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get prioritizedConferenceRooms",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/conference_rooms/prioritized",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"conference_rooms",
+						"prioritized"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "set room open",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/conference_rooms/5/OPEN",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"conference_rooms",
+						"5",
+						"OPEN"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "logout admin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/j_spring_security_logout",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"j_spring_security_logout"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

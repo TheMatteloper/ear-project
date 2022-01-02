@@ -1,0 +1,201 @@
+{
+	"info": {
+		"_postman_id": "5d6f0862-8460-4518-9988-7e909270364b",
+		"name": "test_reservation",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "login user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/j_spring_security_check?username=user&password=1234",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"j_spring_security_check"
+					],
+					"query": [
+						{
+							"key": "username",
+							"value": "user"
+						},
+						{
+							"key": "password",
+							"value": "1234"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reservation_3",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "adm1n",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "ear-admin@fel.cz",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"timeSlots\":[{\"dateFrom\":\"2020-10-12 14:00\",\"dateTo\":\"2020-10-12 15:00\"}]}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/reservation/timeslots/5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"reservation",
+						"timeslots",
+						"5"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reservation remove",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "adm1n",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "ear-admin@fel.cz",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"timeSlots\":[{\"dateFrom\":\"2020-11-12 12:00\",\"dateTo\":\"2020-11-12 13:00\"}]}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/reservation/timeslots/del",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"reservation",
+						"timeslots",
+						"del"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reservation removeItems",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "adm1n",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "ear-admin@fel.cz",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"timeSlots\":[{\"dateFrom\":\"2020-11-12 12:00\",\"dateTo\":\"2020-11-12 13:00\"}]}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/reservation/del",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"reservation",
+						"del"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get reservation",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/reservation/current",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"reservation",
+						"current"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

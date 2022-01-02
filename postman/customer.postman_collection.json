@@ -1,0 +1,123 @@
+{
+	"info": {
+		"_postman_id": "51930437-601f-4d3e-b9f4-50040669434a",
+		"name": "customer",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "insert customer",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"firstName\":\"nekdo\", \"lastName\":\"nikdo\", \"username\":\"user\",\"email\":\"nekdo@gmail.com\",\"telephoneNumber\":\"147233654\", \"salutation\":\"MR\",\"address\":\"aa14\",\"password\":\"1234\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/customer",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"customer"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "login user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/j_spring_security_check?username=user&password=1234",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"j_spring_security_check"
+					],
+					"query": [
+						{
+							"key": "username",
+							"value": "user"
+						},
+						{
+							"key": "password",
+							"value": "1234"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user data",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"firstName\":\"nekdo\", \"lastName\":\"nikdo\", \"username\":\"user\",\"email\":\"nekdo@gmail.com\",\"telephoneNumber\":\"147233654\", \"salutation\":\"MR\",\"address\":\"aa14\",\"password\":\"1234\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/conference/rest/customer/current",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"rest",
+						"customer",
+						"current"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "log out user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/conference/j_spring_security_logout",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"conference",
+						"j_spring_security_logout"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
