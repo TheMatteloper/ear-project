@@ -1,7 +1,5 @@
 package cvut.reservation.system.model;
 
-import cvut.reservation.system.enums.Position;
-
 import javax.persistence.*;
 import java.util.*;
 

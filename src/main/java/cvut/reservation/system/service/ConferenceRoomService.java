@@ -3,6 +3,7 @@ package cvut.reservation.system.service;
 import cvut.reservation.system.dao.BuildingDao;
 import cvut.reservation.system.dao.ConferenceRoomDao;
 import cvut.reservation.system.enums.State;
+import cvut.reservation.system.exception.NotFoundException;
 import cvut.reservation.system.model.Building;
 import cvut.reservation.system.model.ConferenceRoom;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +30,9 @@ public class ConferenceRoomService {
     public void createConferenceRoom(ConferenceRoom conferenceRoom){
         Objects.requireNonNull(conferenceRoom);
         Building building = buildingDao.findBuilding(conferenceRoom.getBuilding());
-        Objects.requireNonNull(building);
+        if(building == null){
+            throw new NotFoundException("building not exist");
+        }
         conferenceRoom.setBuilding(building);
         conferenceRoomDao.persist(conferenceRoom);
     }

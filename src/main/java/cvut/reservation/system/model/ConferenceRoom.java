@@ -47,7 +47,7 @@ public class ConferenceRoom extends AbstractEntity{
     @ElementCollection(fetch = FetchType.EAGER)
     private List<SpecialEquipment> specialEquipments;
 
-    @ManyToOne(cascade = CascadeType.PERSIST,optional = false)
+    @ManyToOne(optional = false)
     @JoinColumn(nullable = false)
     private Building building;
 

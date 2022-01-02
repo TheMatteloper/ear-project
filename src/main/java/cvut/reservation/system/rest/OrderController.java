@@ -1,6 +1,6 @@
 package cvut.reservation.system.rest;
 
-import cvut.reservation.system.enums.Position;
+import cvut.reservation.system.enums.Role;
 import cvut.reservation.system.exception.NotFoundException;
 import cvut.reservation.system.model.Order;
 import cvut.reservation.system.model.Reservation;
@@ -49,7 +49,7 @@ public class OrderController {
         return new ResponseEntity<>(headers, HttpStatus.CREATED);
     }
 
-    @PreAuthorize("hasAnyRole('POZICE_ADMIN', 'POZICE_USER', 'POZICE_SPRAVCE')")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public Order getOrder(Principal principal, @PathVariable Integer id) {
         final Order order = orderService.find(id);
@@ -57,7 +57,7 @@ public class OrderController {
             throw NotFoundException.create("Order", id);
         }
         final AuthenticationToken auth = (AuthenticationToken) principal;
-        if (auth.getPrincipal().getUser().getPosition() != Position.ADMIN && !order.getCustomer().getId().equals(auth.getPrincipal().getUser().getId())) {
+        if (auth.getPrincipal().getUser().getRole() != Role.ADMIN && !order.getCustomer().getId().equals(auth.getPrincipal().getUser().getId())) {
             throw new AccessDeniedException("Cannot acces order or another customer");
         }
         return order;

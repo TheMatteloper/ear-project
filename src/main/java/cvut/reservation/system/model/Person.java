@@ -1,12 +1,10 @@
 package cvut.reservation.system.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import cvut.reservation.system.enums.Position;
+import cvut.reservation.system.enums.Role;
 import cvut.reservation.system.enums.Salutation;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import javax.persistence.*;
-import java.util.Date;
 
 
 @NamedQueries({
@@ -47,10 +45,8 @@ public abstract class Person{
     @Column(nullable = false)
     private String address;
 
-    @JsonIgnore
-    @Basic(optional = false)
-    @Column(nullable = false)
-    private Position position;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
     @Basic(optional = false)
     private String password; //budeme jeste hashovat a solit
@@ -142,11 +138,11 @@ public abstract class Person{
         this.salutation = salutation;
     }
 
-    public Position getPosition() {
-        return position;
+    public Role getRole() {
+        return role;
     }
 
-    public void setPosition(Position position) {
-        this.position = position;
+    public void setRole(Role role) {
+        this.role = role;
     }
 }

@@ -2,7 +2,7 @@ package cvut.reservation.system.service;
 
 import cvut.reservation.system.dao.ConferenceRoomDao;
 import cvut.reservation.system.dao.RoomManagerDao;
-import cvut.reservation.system.enums.Position;
+import cvut.reservation.system.enums.Role;
 import cvut.reservation.system.model.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -52,8 +52,8 @@ public class RoomManagerService {
     public void persist(RoomManager roomManager){
         Objects.requireNonNull(roomManager);
         roomManager.encodePassword(passwordEncoder);
-        if (roomManager.getPosition() == null) {
-            roomManager.setPosition(Position.ADMIN);
+        if (roomManager.getRole() == null) {
+            roomManager.setRole(Role.ADMIN);
         }
         roomManagerDao.persist(roomManager);
     }

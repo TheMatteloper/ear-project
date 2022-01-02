@@ -1,11 +1,11 @@
 package cvut.reservation.system.enums;
 
-public enum Position {
-    ADMIN("POZCIE_ADMIN"), USER("POZCIE_USER");
+public enum Role {
+    ADMIN("ROLE_ADMIN"), USER("ROLE_USER");
 
     private final String name;
 
-    Position(String name) {
+    Role(String name) {
         this.name = name;
     }
 

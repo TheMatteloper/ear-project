@@ -44,7 +44,7 @@ public class ReservationService {
             throw  new NotFoundException("ConferenceRoom not exist");
         }
 
-        List<OrderItem> orderItemList = orderItemDao.findByConferenceRoom(itemToAdd.getConferenceRoom());
+        List<OrderItem> orderItemList = orderItemDao.findByConferenceRoom(conferenceRoom);
         for(OrderItem o: orderItemList){
             for(TimeSlot t: itemToAdd.getTimeSlots()){
                 if(o.getTimeSlots().contains(t)){
@@ -53,8 +53,24 @@ public class ReservationService {
             }
         }
 
+        List<ReservationItem> reservationItemList = itemDao.findByConferenceRoom(conferenceRoom);
+        for(ReservationItem o: reservationItemList){
+            for(TimeSlot t: itemToAdd.getTimeSlots()){
+                checkTimeSlots(o.getTimeSlots(),t);
+            }
+        }
+
+        itemToAdd.setConferenceRoom(conferenceRoom);
         reservation.addItem(itemToAdd);
         dao.update(reservation);
+    }
+
+    public void checkTimeSlots(List<TimeSlot> list,TimeSlot timeSlot){
+        for(TimeSlot t: list){
+            if(timeSlot.getDateFrom() == t.getDateFrom() && timeSlot.getDateTo() == timeSlot.getDateTo()){
+                throw new OccupiedException("occupied");
+            }
+        }
     }
 
     @Transactional

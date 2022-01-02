@@ -13,7 +13,6 @@ public class UserDetails implements org.springframework.security.core.userdetail
     private Person user;
 
 
-
     private final Set<GrantedAuthority> authoririties;
 
     public UserDetails(Person user) {
@@ -35,7 +34,7 @@ public class UserDetails implements org.springframework.security.core.userdetail
 
 
     private void addUserRole() {
-        authoririties.add(new SimpleGrantedAuthority(user.getPosition().toString()));
+        authoririties.add(new SimpleGrantedAuthority(user.getRole().toString()));
     }
 
 

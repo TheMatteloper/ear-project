@@ -22,8 +22,7 @@ import java.security.Principal;
 
 @RestController
 @RequestMapping("/rest/reservation")
-//@PreAuthorize("hasAnyRole('POZICE_ADMIN', 'POZICE_USER')")
-@PreAuthorize("permitAll()")
+@PreAuthorize("hasAnyRole('ROLE_USER')")
 public class ReservationController {
 
     private final ReservationService reservationService;

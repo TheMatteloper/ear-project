@@ -1,7 +1,7 @@
 package cvut.reservation.system.service;
 
 
-import cvut.reservation.system.enums.Position;
+import cvut.reservation.system.enums.Role;
 import cvut.reservation.system.enums.Salutation;
 import cvut.reservation.system.model.RoomManager;
 import org.slf4j.Logger;
@@ -55,7 +55,7 @@ public class SystemInitializer {
         admin.setFirstName("System");
         admin.setLastName("Administrator");
         admin.setPassword("adm1n");
-        admin.setPosition(Position.ADMIN);
+        admin.setRole(Role.ADMIN);
         admin.setAddress("FEL");
         admin.setEmail("email@com.cz");
         admin.setSalutation(Salutation.MR);

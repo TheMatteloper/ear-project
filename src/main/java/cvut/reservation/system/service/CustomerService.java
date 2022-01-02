@@ -1,11 +1,10 @@
 package cvut.reservation.system.service;
 
 import cvut.reservation.system.dao.CustomerDao;
-import cvut.reservation.system.enums.Position;
+import cvut.reservation.system.enums.Role;
 import cvut.reservation.system.model.Customer;
 import cvut.reservation.system.model.Reservation;
 import cvut.reservation.system.security.SecurityUtils;
-import org.apache.catalina.security.SecurityUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -30,15 +29,15 @@ public class CustomerService {
     public void persist(Customer customer) {
         Objects.requireNonNull(customer);
         customer.encodePassword(passwordEncoder);
-        if (customer.getPosition() == null) {
-            customer.setPosition(Position.USER);
+        if (customer.getRole() == null) {
+            customer.setRole(Role.USER);
         }
         createReservation(customer);
         dao.persist(customer);
     }
 
     public void createReservation(Customer customer){
-        if(customer.getPosition() == Position.ADMIN){
+        if(customer.getRole() == Role.ADMIN){
             return;
         }
         Reservation reservation = new Reservation();
