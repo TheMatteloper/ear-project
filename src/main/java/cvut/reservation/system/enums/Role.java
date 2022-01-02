@@ -1,7 +1,7 @@
 package cvut.reservation.system.enums;
 
 public enum Role {
-    ADMIN("ROLE_ADMIN"), USER("ROLE_USER");
+    ADMIN("ROLE_ADMIN"), USER("ROLE_USER"), ROOM_MANGER("ROLE_ROOM_MANAGER");
 
     private final String name;
 

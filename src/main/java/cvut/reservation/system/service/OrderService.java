@@ -10,6 +10,7 @@ import org.springframework.mail.MailException;
 import org.springframework.mail.MailSender;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,7 +30,7 @@ public class OrderService {
 
     private final CustomerService userService;
 
-    private JavaMailSender mailSender;
+    private JavaMailSenderImpl mailSender;
 
     private SimpleMailMessage message;
 
@@ -44,7 +45,7 @@ public class OrderService {
         this.message = message;
     }
 
-    public void setMailSender(JavaMailSender mailSender) {
+    public void setMailSender(JavaMailSenderImpl mailSender) {
         this.mailSender = mailSender;
     }
 
@@ -66,7 +67,10 @@ public class OrderService {
         dao.persist(order);
         clearReservation(reservation);
 
-        SimpleMailMessage msg = new SimpleMailMessage(this.message);
+        mailSender = new JavaMailSenderImpl();
+
+
+        SimpleMailMessage msg = new SimpleMailMessage();
         msg.setTo(order.getCustomer().getEmail());
         msg.setFrom("spring.email.from@fmail.com");
         msg.setText("Vážěný zákazníku,\n Vaše rezervace proběhla úspěšně.");

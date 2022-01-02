@@ -18,15 +18,8 @@ public abstract class Item extends AbstractEntity{
     @JoinColumn(nullable = false)
     private ConferenceRoom conferenceRoom;
 
-    public List<TimeSlot> getTimeSlots() {
-        return timeSlots;
-    }
 
-    public void setTimeSlots(List<TimeSlot> timeSlots) {
-        this.timeSlots = timeSlots;
-    }
-
-    @OneToMany(cascade = CascadeType.PERSIST)
+    @OneToMany(cascade = CascadeType.ALL)
     @JoinColumn(name = "timeslot_id")
     @OrderBy("dateFrom")
     private List<TimeSlot> timeSlots;
@@ -46,5 +39,13 @@ public abstract class Item extends AbstractEntity{
 
     public void setConferenceRoom(ConferenceRoom conferenceRoom) {
         this.conferenceRoom = conferenceRoom;
+    }
+
+    public List<TimeSlot> getTimeSlots() {
+        return timeSlots;
+    }
+
+    public void setTimeSlots(List<TimeSlot> timeSlots) {
+        this.timeSlots = timeSlots;
     }
 }

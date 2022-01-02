@@ -1,6 +1,7 @@
 package cvut.reservation.system.rest;
 
 import cvut.reservation.system.enums.Role;
+import cvut.reservation.system.exception.EarException;
 import cvut.reservation.system.exception.NotFoundException;
 import cvut.reservation.system.model.Order;
 import cvut.reservation.system.model.Reservation;
@@ -19,10 +20,10 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/rest/orders")
-@PreAuthorize("permitAll()")
 public class OrderController {
 
     private final OrderService orderService;
@@ -35,21 +36,22 @@ public class OrderController {
         this.customerService = customerService;
     }
 
-    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Void> createOrder(Principal principal, @RequestBody(required = false)Reservation reservation) {
+    @PreAuthorize("hasAnyRole('ROLE_USER')")
+    @PostMapping()
+    public ResponseEntity<Void> createOrder(Principal principal) {
         final Authentication auth = (Authentication) principal;
         final Reservation forOrder;
         if (auth != null && auth.isAuthenticated()) {
             forOrder = customerService.getCurrentReservation();
         } else {
-            forOrder = reservation;
+            throw new EarException("no data");
         }
         final Order order = orderService.create(forOrder);
         final HttpHeaders headers = RestUtils.createLocationHeaderFromCurrentUri("/{id}", order.getId());
         return new ResponseEntity<>(headers, HttpStatus.CREATED);
     }
 
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER','ROLE_ROOM_MANAGER')")
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public Order getOrder(Principal principal, @PathVariable Integer id) {
         final Order order = orderService.find(id);

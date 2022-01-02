@@ -17,7 +17,8 @@ public class OrderItem extends Item{
         public OrderItem(Item other) {
             setConferenceRoom(other.getConferenceRoom());
             setCost(other.getCost());
-            setId(other.getId());
+            setTimeSlots(other.getTimeSlots());
+
         }
 
 

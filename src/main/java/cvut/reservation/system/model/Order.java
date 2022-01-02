@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 @NamedQueries(
         {@NamedQuery(name = "Order.findAll", query = "SELECT c FROM Order c")}
 )
-@Table(name = "RESERVATION_ORDER")
+@Table(name = "ORDER_RESERVATION")
 public class Order extends AbstractEntity{
 
     @Column(columnDefinition = "TIMESTAMP")

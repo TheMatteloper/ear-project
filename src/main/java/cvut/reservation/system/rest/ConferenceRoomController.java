@@ -34,7 +34,7 @@ public class ConferenceRoomController {
         return conferenceRoomService.getAllConferenceRooms();
     }
 
-    //set to existing building or create new
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN')")
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Void> createConferenceRoom(@RequestBody ConferenceRoom conferenceRoom) {
         conferenceRoomService.createConferenceRoom(conferenceRoom);
@@ -53,6 +53,7 @@ public class ConferenceRoomController {
         return conferenceRoomService.getPrioritized();
     }
 
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN','ROLE_ROOM_MANAGER')")
     @PutMapping(value = "/{id}/{val}")
     @ResponseStatus(HttpStatus.CREATED)
     public void setState(@PathVariable Integer id,@PathVariable State val){
@@ -63,6 +64,7 @@ public class ConferenceRoomController {
         }
     }
 
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN','ROLE_ROOM_MANAGER')")
     @PutMapping(value = "/{id}/{val}/prioritization")
     @ResponseStatus(HttpStatus.CREATED)
     public void setPrioritization(@PathVariable Integer id,@PathVariable Boolean val){

@@ -1,9 +1,12 @@
 package cvut.reservation.system.rest;
 
 
+import cvut.reservation.system.model.Customer;
+import cvut.reservation.system.model.Person;
 import cvut.reservation.system.model.Reservation;
 import cvut.reservation.system.model.ReservationItem;
 import cvut.reservation.system.rest.util.RestUtils;
+import cvut.reservation.system.security.model.AuthenticationToken;
 import cvut.reservation.system.service.CustomerService;
 import cvut.reservation.system.service.ReservationService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,5 +49,12 @@ public class ReservationController {
     public void removeItem(@RequestBody ReservationItem item) {
         final Reservation reservation = customerService.getCurrentReservation();
         reservationService.removeItem(reservation, item);
+    }
+
+    @GetMapping(value = "/current",produces = MediaType.APPLICATION_JSON_VALUE)
+    public Reservation getCurrentReservation(Principal principal) {
+        final AuthenticationToken auth = (AuthenticationToken) principal;
+        Customer customer = (Customer) auth.getPrincipal().getUser();
+        return customer.getReservation();
     }
 }

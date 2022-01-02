@@ -19,7 +19,7 @@ public class Reservation extends AbstractEntity {
     private Customer owner;
 
 
-    @OneToMany(cascade = CascadeType.PERSIST)
+    @OneToMany(cascade = CascadeType.ALL)
     private List<ReservationItem> reservationItems;
 
     public void addItem(ReservationItem item) {
