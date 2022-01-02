@@ -27,7 +27,7 @@ public class TimeSlot extends AbstractEntity {
     //@Basic(optional = false)
     //@Column(nullable = false)
     @JsonIgnore
-    private Integer price;
+    private Integer price = 100;
 
 
     public Date getDateFrom() {

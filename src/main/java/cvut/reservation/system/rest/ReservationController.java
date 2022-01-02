@@ -45,10 +45,16 @@ public class ReservationController {
         reservationService.addItem(reservation, item, id);
     }
 
-    @DeleteMapping(value = "/timeslots", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @DeleteMapping(value = "/timeslots/del", consumes = MediaType.APPLICATION_JSON_VALUE)
     public void removeItem(@RequestBody ReservationItem item) {
         final Reservation reservation = customerService.getCurrentReservation();
         reservationService.removeItem(reservation, item);
+    }
+
+    @DeleteMapping(value = "/del")
+    public void removeItems() {
+        final Reservation reservation = customerService.getCurrentReservation();
+        reservationService.removeItems(reservation);
     }
 
     @GetMapping(value = "/current",produces = MediaType.APPLICATION_JSON_VALUE)

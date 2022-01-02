@@ -61,13 +61,14 @@ public class ReservationService {
         }
 
         itemToAdd.setConferenceRoom(conferenceRoom);
+        itemToAdd.setCost(itemToAdd.getTimeSlots().size() * 100);
         reservation.addItem(itemToAdd);
         dao.update(reservation);
     }
 
     public void checkTimeSlots(List<TimeSlot> list,TimeSlot timeSlot){
         for(TimeSlot t: list){
-            if(timeSlot.getDateFrom() == t.getDateFrom() && timeSlot.getDateTo() == timeSlot.getDateTo()){
+            if(timeSlot.getDateFrom().equals(t.getDateFrom()) && timeSlot.getDateTo().equals(t.getDateTo())){
                 throw new OccupiedException("occupied");
             }
         }
@@ -85,5 +86,11 @@ public class ReservationService {
     @Transactional
     public void persist(Reservation reservation){
         dao.persist(reservation);
+    }
+
+    @Transactional
+    public void removeItems(Reservation reservation){
+        reservation.deleteReservation();
+        dao.update(reservation);
     }
 }

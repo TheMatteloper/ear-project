@@ -3,7 +3,9 @@ package cvut.reservation.system.service;
 import cvut.reservation.system.dao.ConferenceRoomDao;
 import cvut.reservation.system.dao.RoomManagerDao;
 import cvut.reservation.system.enums.Role;
+import cvut.reservation.system.exception.NotFoundException;
 import cvut.reservation.system.model.*;
+import cvut.reservation.system.security.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -26,19 +28,23 @@ public class RoomManagerService {
     }
 
     @Transactional
-    public void addConferenceRoomToPersonnel(ConferenceRoom conferenceRoom, RoomManager roomManager){
-        Objects.requireNonNull(conferenceRoom);
-        Objects.requireNonNull(roomManager);
-
+    public void addConferenceRoomToPersonnel(Integer id){
+        ConferenceRoom conferenceRoom = conferenceRoomDao.find(id);
+        if(conferenceRoom == null){
+            throw new NotFoundException("conference room not exist");
+        }
+        RoomManager roomManager = getCurrentUser();
         roomManager.addConferenceRoom(conferenceRoom);
         roomManagerDao.update(roomManager);
     }
 
     @Transactional
-    public void removeConferenceRoomFromPersonnel(ConferenceRoom conferenceRoom, RoomManager roomManager){
-        Objects.requireNonNull(conferenceRoom);
-        Objects.requireNonNull(roomManager);
-
+    public void removeConferenceRoomFromPersonnel(Integer id){
+        ConferenceRoom conferenceRoom = conferenceRoomDao.find(id);
+        if(conferenceRoom == null){
+            throw new NotFoundException("conference room not exist");
+        }
+        RoomManager roomManager = getCurrentUser();
         roomManager.removeConferenceRoom(conferenceRoom);
         roomManagerDao.update(roomManager);
     }
@@ -53,9 +59,15 @@ public class RoomManagerService {
         Objects.requireNonNull(roomManager);
         roomManager.encodePassword(passwordEncoder);
         if (roomManager.getRole() == null) {
-            roomManager.setRole(Role.ADMIN);
+            roomManager.setRole(Role.ROOM_MANGER);
         }
         roomManagerDao.persist(roomManager);
+    }
+
+    public RoomManager getCurrentUser() {
+        final RoomManager roomManager = (RoomManager) SecurityUtils.getCurrrentUser();
+        assert roomManager != null;
+        return roomManager;
     }
 
 }

@@ -1,5 +1,9 @@
 package cvut.reservation.system.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import cvut.reservation.system.exception.EarException;
+import cvut.reservation.system.exception.ValidationException;
+
 import javax.persistence.*;
 import java.util.*;
 
@@ -9,6 +13,7 @@ import java.util.*;
 @Entity
 public class RoomManager extends Person {
 
+    @JsonIgnore
     @ManyToMany
     @JoinColumn(nullable = false)
     @OrderBy("name")
@@ -30,15 +35,13 @@ public class RoomManager extends Person {
         }
 
         if(conferenceRooms.size() > 4){
-            //too many rooms
-            return;
+            throw new EarException("too many rooms");
         }
 
         final Optional<ConferenceRoom> existing = conferenceRooms.stream().filter(it -> it.getId()
                 .equals(conferenceRoom.getId())).findAny();
         if(existing.isPresent()){
-            //cvut.reservation.system.exception,log
-            return;
+            throw  new ValidationException("already added");
         }else {
             conferenceRooms.add(conferenceRoom);
         }
@@ -46,17 +49,13 @@ public class RoomManager extends Person {
 
     public void removeConferenceRoom(ConferenceRoom conferenceRoom){
         Objects.requireNonNull(conferenceRoom);
-        if(conferenceRooms == null){
-            //can not delete
-            return;
-        }
 
         final Optional<ConferenceRoom> existing = conferenceRooms.stream().filter(it -> it.getId()
                 .equals(conferenceRoom.getId())).findAny();
         if(existing.isPresent()){
             conferenceRooms.remove(conferenceRoom);
         }else {
-            //not contains
+            throw  new ValidationException("RooManger has not this conferenceRoom");
         }
     }
 

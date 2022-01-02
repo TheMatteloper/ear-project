@@ -11,7 +11,6 @@ public class Reservation extends AbstractEntity {
 
 
 
-    private Date dateOfReservationsCreation;
 
     //mappedBy = "customer_id"
     @JsonIgnore
@@ -35,11 +34,23 @@ public class Reservation extends AbstractEntity {
         final Iterator<ReservationItem> it = reservationItems.iterator();
         while (it.hasNext()) {
             final ReservationItem curr = it.next();
-            if (curr.getId().equals(item.getId())) {
+            if(checkTimeSlots(curr.getTimeSlots().get(0),item.getTimeSlots().get(0))){
                 it.remove();
                 break;
             }
+
         }
+    }
+
+    public boolean checkTimeSlots(TimeSlot t,TimeSlot t1){
+       if(t.getDateTo().equals(t1.getDateTo()) && t.getDateFrom().equals(t1.getDateFrom())){
+           return true;
+       }
+       return false;
+    }
+
+    public void deleteReservation(){
+        this.reservationItems.clear();
     }
 
     @Override
@@ -49,18 +60,11 @@ public class Reservation extends AbstractEntity {
                 "}";
     }
 
-    public Date getDateOfReservationsCreation() {
-        return dateOfReservationsCreation;
-    }
-
 
     public List<ReservationItem> getReservationItems() {
         return reservationItems;
     }
 
-    public void setDateOfReservationsCreation(Date dateOfReservationsCreation) {
-        this.dateOfReservationsCreation = dateOfReservationsCreation;
-    }
 
     public void setReservationItems(List<ReservationItem> reservationItems) {
         this.reservationItems = reservationItems;
