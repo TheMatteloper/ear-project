@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 
 @RestController
-@RequestMapping("/rest/customer")
+@RequestMapping("/xxx")
 public class CustomerController {
 
     private final CustomerService customerService;
@@ -26,8 +26,8 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
-    @PreAuthorize("isAnonymous()")
-    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
+    //@PreAuthorize("isAnonymous()")
+    @PostMapping(value = "/customer",consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Void> register(@RequestBody Customer customer){
         customerService.persist(customer);
         final HttpHeaders headers = RestUtils.createLocationHeaderFromCurrentUri("/current");

@@ -19,8 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/rest/building")
-@PreAuthorize("hasAnyRole('ROLE_ADMIN')")
+@RequestMapping("/building")
+//@PreAuthorize("hasAnyRole('ROLE_ADMIN')")
 public class BuildingController {
 
     private final BuildingService buildingService;

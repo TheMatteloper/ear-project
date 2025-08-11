@@ -1,0 +1,3 @@
+tomcat deployment war file
+REST url cannot be /rest/.... not working
+use something different /customer_service/create

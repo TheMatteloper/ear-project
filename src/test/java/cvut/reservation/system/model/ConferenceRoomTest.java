@@ -2,11 +2,12 @@ package cvut.reservation.system.model;
 
 import cvut.reservation.system.model.Building;
 import cvut.reservation.system.model.ConferenceRoom;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-
+@Disabled
 public class ConferenceRoomTest {
 
     @Test

@@ -34,7 +34,7 @@ public class SystemInitializer {
         this.txManager = txManager;
     }
 
-    @PostConstruct
+
     private void initSystem() {
         TransactionTemplate txTemplate = new TransactionTemplate(txManager);
         txTemplate.execute((status) -> {
